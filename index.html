@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="建行分期">
+<meta name="theme-color" content="#0066B3">
+<title>建行分期 · 手续费测算</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#F2F4F8;--card:#fff;--line:#E5E9F0;--ink:#1C2430;--sub:#8A94A3;--blue:#0066B3;--blue-ink:#004A87;--blue-soft:#EAF3FB;--green:#0F9D72;--green-soft:#E6F7F1;--gold:#D8A84A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom))}
+.page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
+.page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
+.head-actions{display:flex;gap:7px}
+.circ{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer}
+.circ svg{width:19px;height:19px}
+.card{background:var(--card);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.hero{background:linear-gradient(135deg,#0066B3,#00437C);color:#fff;border-radius:16px;padding:16px;margin-bottom:11px}
+.hero .t{font-size:17px;font-weight:800}
+.hero .d{font-size:12.5px;opacity:.9;margin-top:5px;line-height:1.6}
+.hero .rate{display:flex;gap:8px;margin-top:11px}
+.hero .rate span{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700}
+.sub{font-size:12.5px;color:var(--sub);line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;width:100%}
+.btn:active{opacity:.85}
+.btn.ghost{background:var(--blue-soft);color:var(--blue-ink)}
+.btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:10px}
+.btn svg{width:16px;height:16px}
+.row{display:flex;gap:8px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+input[type=number],input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:20px;font-weight:800;background:var(--bg);color:var(--ink);font-family:inherit;outline:none;font-variant-numeric:tabular-nums}
+input.small{font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--blue-ink);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.tag.g{background:var(--green-soft);color:var(--green)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-title b{font-size:15.5px;font-weight:800}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px}
+.stat{background:var(--bg);border-radius:12px;padding:9px 6px;text-align:center}
+.stat .k{font-size:11px;color:var(--sub)}
+.stat .v{font-size:18px;font-weight:800;margin-top:2px;color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.stat .v.g{color:var(--green)}
+.plan{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;background:#fff}
+.plan:last-child{margin-bottom:0}
+.plan-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.plan-h b{font-size:15px;font-weight:800;color:var(--blue-ink)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plan-cell{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center;min-width:0}
+.plan-cell .k{font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan-cell .v{font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.plan-cell .v.g{color:var(--green)}
+.plan-foot{font-size:11.5px;color:var(--sub);margin-top:8px;display:flex;justify-content:space-between}
+.cmp{background:var(--green-soft);color:var(--green);border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:700;line-height:1.6}
+.tabs{display:flex;gap:5px;background:var(--bg);padding:4px;border-radius:11px;margin-bottom:10px}
+.tabs button{flex:1;border:0;background:transparent;padding:8px 3px;border-radius:8px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--blue-ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.otbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{background:var(--bg);font-size:11.5px;color:var(--sub);font-weight:700}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;font-weight:700}
+th:first-child{background:var(--bg);z-index:2}
+tr:last-child td{border-bottom:0}
+td.g{color:var(--green);font-weight:800}
+tr.pick td{background:var(--blue-soft)}
+tr.pick td:first-child{background:var(--blue-soft)}
+.ocard{border-bottom:1px solid var(--line);padding:10px 2px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.ocard:last-child{border-bottom:0}
+.ocard .amt{width:64px;flex:none}
+.ocard .amt b{display:block;font-size:16px;color:var(--blue-ink)}
+.ocard .amt span{font-size:11px;color:var(--sub)}
+.ocard .vals{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:5px 8px;font-size:12px}
+.ocard .vals i{font-style:normal;color:var(--sub)}
+.ocard .vals b{font-weight:800}
+.ocard .vals b.g{color:var(--green)}
+.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:24px 10px}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:rgba(28,36,48,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-end}
+.mask.show{display:flex}
+.sheet{background:var(--card);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:17px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.sheet h2 .x{border:0;background:var(--bg);color:var(--sub);width:28px;height:28px;border-radius:50%;font-size:17px;cursor:pointer}
+.item{padding:10px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.item:last-child{border-bottom:0}
+.item .tt{flex:1;min-width:0}
+.item .tt b{font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tt span{font-size:11.5px;color:var(--sub)}
+.del{border:0;background:#FFE9E7;color:#FF3B30;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
+.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<script>
+/* ===== 官方测算表（照抄活动海报） ===== */
+var OFFICIAL = [
+  [1000, 56,  4.91, 14.73,  3.68, 22.09],
+  [2000, 116, 9.8,  29.4,   7.35, 44.09],
+  [3000, 176, 14.69,44.06,  11.02,66.09],
+  [4000, 236, 19.58,58.72,  14.68,88.08],
+  [5000, 296, 24.47,73.39,  18.35,110.08],
+  [6000, 356, 29.35,88.05,  22.02,132.07],
+  [7000, 416, 34.24,102.72, 25.68,154.07],
+  [8000, 476, 39.13,117.38, 29.35,176.07]
+];
+var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
+var KEY = 'ccb_installment_v1';
+var state = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card' };
+var ui = { sheet:'' };
+
+var ICON = {
+  history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+};
+
+function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) Object.assign(state,d); if(!state.cfg) state.cfg=Object.assign({},DEF); if(!state.history) state.history=[]; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2600); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function r2(v){ return Math.round((v+Number.EPSILON)*100)/100; }
+function fmt(v){ var n=r2(v); return Number.isInteger(n)?String(n):String(n); }
+function isDef(){ var c=state.cfg; return c.r3===DEF.r3 && c.r6===DEF.r6 && c.discRate===DEF.discRate && c.discFix===DEF.discFix; }
+function discount(a){ return Math.max(0, Math.round(a*state.cfg.discRate/100 - state.cfg.discFix)); }
+function calc(a){
+  var disc = discount(a), base = Math.max(0, a - disc), c = state.cfg;
+  var f3p = r2(base*c.r3/100), f3t = r2(base*c.r3/100*3);
+  var f6p = r2(base*c.r6/100), f6t = r2(base*c.r6/100*6);
+  return { amount:a, disc:disc, base:base,
+    f3p:f3p, f3t:f3t, pay3p:r2(base/3+f3p), total3:r2(base+f3t),
+    f6p:f6p, f6t:f6t, pay6p:r2(base/6+f6p), total6:r2(base+f6t) };
+}
+function rowFor(a){
+  a = Number(a);
+  if(isDef()){
+    for(var i=0;i<OFFICIAL.length;i++) if(OFFICIAL[i][0]===a){
+      var o=OFFICIAL[i], base=a-o[1];
+      return { amount:a, disc:o[1], base:base,
+        f3p:o[2], f3t:o[3], pay3p:r2(base/3+o[2]), total3:r2(base+o[3]),
+        f6p:o[4], f6t:o[5], pay6p:r2(base/6+o[4]), total6:r2(base+o[5]), official:true };
+    }
+  }
+  return calc(a);
+}
+function tableRows(){
+  return OFFICIAL.map(function(o){ return rowFor(o[0]); });
+}
+
+/* ===== 渲染 ===== */
+function render(){
+  var c = state.cfg, a = Number(state.amount)||0, r = a>0 ? rowFor(a) : null;
+  var h = '';
+  h += '<div class="page-head"><h1>建行分期测算</h1><div class="head-actions">' +
+       '<button class="circ" data-action="cfg" title="参数设置">'+ICON.sliders+'</button>' +
+       '<button class="circ" data-action="history" title="测算历史">'+ICON.history+'</button></div></div>';
+  h += '<div class="hero"><div class="t">分期手续费测算表</div>' +
+       '<div class="d">满减 = 金额 × '+c.discRate+'% − '+c.discFix+' 元，按减免后本金计收手续费</div>' +
+       '<div class="rate"><span>3期 '+c.r3+'%/期</span><span>6期 '+c.r6+'%/期</span></div></div>';
+
+  h += '<div class="card"><div class="field"><label>分期金额（元）</label>' +
+       '<input type="number" id="amtInp" inputmode="decimal" min="0" step="100" value="'+esc(state.amount)+'" placeholder="输入金额"></div>' +
+       '<div class="chips">' + [1000,2000,3000,5000,8000,10000].map(function(v){
+         return '<button class="chip'+(Number(state.amount)===v?' on':'')+'" data-action="amt" data-v="'+v+'">'+v+'</button>';
+       }).join('') + '</div></div>';
+
+  if(r){
+    h += '<div class="card"><div class="sec-title"><b>测算结果</b>' +
+         '<span class="tag'+(r.official?'':' g')+'">'+(r.official?'官方表原值':'按当前参数测算')+'</span></div>' +
+         '<div class="stat-grid">' +
+         '<div class="stat"><div class="k">分期金额</div><div class="v">¥'+fmt(r.amount)+'</div></div>' +
+         '<div class="stat"><div class="k">满减金额</div><div class="v g">−'+fmt(r.disc)+'</div></div>' +
+         '<div class="stat"><div class="k">分期本金</div><div class="v">¥'+fmt(r.base)+'</div></div>' +
+         '</div>' +
+         '<div class="plan"><div class="plan-h"><b>3 期 · '+c.r3+'%/期</b><span class="sub">共 3 个月</span></div>' +
+         '<div class="plan-grid">' +
+         '<div class="plan-cell"><div class="k">每期手续费</div><div class="v">'+fmt(r.f3p)+'</div></div>' +
+         '<div class="plan-cell"><div class="k">手续费合计</div><div class="v">'+fmt(r.f3t)+'</div></div>' +
+         '<div class="plan-cell"><div class="k">每期应还</div><div class="v">'+fmt(r.pay3p)+'</div></div></div>' +
+         '<div class="plan-foot"><span>含本金每期 ¥'+fmt(r.base/3)+'</span><span>总还款 ¥'+fmt(r.total3)+'</span></div></div>' +
+         '<div class="plan"><div class="plan-h"><b>6 期 · '+c.r6+'%/期</b><span class="sub">共 6 个月</span></div>' +
+         '<div class="plan-grid">' +
+         '<div class="plan-cell"><div class="k">每期手续费</div><div class="v">'+fmt(r.f6p)+'</div></div>' +
+         '<div class="plan-cell"><div class="k">手续费合计</div><div class="v g">'+fmt(r.f6t)+'</div></div>' +
+         '<div class="plan-cell"><div class="k">每期应还</div><div class="v">'+fmt(r.pay6p)+'</div></div></div>' +
+         '<div class="plan-foot"><span>含本金每期 ¥'+fmt(r.base/6)+'</span><span>总还款 ¥'+fmt(r.total6)+'</span></div></div>' +
+         '<div class="cmp">3期手续费合计比6期少 ¥'+fmt(r.f6t-r.f3t)+'；6期每期应还比3期少 ¥'+fmt(r.pay3p-r.pay6p)+'</div>' +
+         '<div class="row" style="margin-top:10px">' +
+         '<button class="btn ghost sm" style="flex:1" data-action="save">'+ICON.history+' 存记录</button>' +
+         '<button class="btn line sm" style="flex:1" data-action="copy">'+ICON.copy+' 复制结果</button></div>' +
+         '</div>';
+  }
+
+  var rows = tableRows();
+  h += '<div class="card"><div class="sec-title"><b>分期手续费测算表</b><span class="tag">单位：元</span></div>' +
+       '<div class="sub" style="margin-bottom:9px">表中金额均为手续费'+(isDef()?' · 与活动海报一致':' · 已按当前参数重算')+'，点任意一行可带入上方测算</div>' +
+       '<div class="tabs"><button data-action="ov" data-v="card" class="'+(state.oView==='card'?'on':'')+'">卡片</button>' +
+       '<button data-action="ov" data-v="table" class="'+(state.oView==='table'?'on':'')+'">表格</button></div>';
+  h += state.oView==='card' ? officialCards(rows) : officialTable(rows);
+  h += '<div class="row" style="margin-top:10px"><button class="btn ghost sm" style="flex:1" data-action="csv">'+ICON.down+' 导出 CSV</button>' +
+       '<button class="btn line sm" style="flex:1" data-action="cfg">调整费率 / 满减</button></div></div>';
+
+  h += '<div class="sub" style="text-align:center;margin:12px 6px;line-height:1.6">费率与费用以实际活动及页面展示为准<br>全部计算在本机完成，数据不上传</div>';
+  document.getElementById('app').innerHTML = h;
+}
+
+function officialCards(rows){
+  return rows.map(function(r){
+    return '<div class="ocard" data-action="amt" data-v="'+r.amount+'">' +
+      '<div class="amt"><b>'+r.amount+'</b><span>满减 '+fmt(r.disc)+'</span></div>' +
+      '<div class="vals">' +
+      '<div><i>3期每期 </i><b>'+fmt(r.f3p)+'</b></div><div><i>3期合计 </i><b>'+fmt(r.f3t)+'</b></div>' +
+      '<div><i>6期每期 </i><b>'+fmt(r.f6p)+'</b></div><div><i>6期合计 </i><b class="g">'+fmt(r.f6t)+'</b></div>' +
+      '</div></div>';
+  }).join('');
+}
+function officialTable(rows){
+  var cur = Number(state.amount);
+  var h = '<div class="otbl-wrap"><table><thead><tr><th>分期金额</th><th>满减金额</th><th>3期每期</th><th>3期合计</th><th>6期每期</th><th>6期合计</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr data-action="amt" data-v="'+r.amount+'"'+(r.amount===cur?' class="pick"':'') +
+         ' style="cursor:pointer"><td>'+r.amount+'</td><td>'+fmt(r.disc)+'</td><td>'+fmt(r.f3p)+'</td>' +
+         '<td>'+fmt(r.f3t)+'</td><td>'+fmt(r.f6p)+'</td><td class="g">'+fmt(r.f6t)+'</td></tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+
+/* ===== 弹层 ===== */
+var mask=document.getElementById('mask'), sheet=document.getElementById('sheet');
+function openSheet(html){ sheet.innerHTML=html; mask.classList.add('show'); document.body.style.overflow='hidden'; }
+function closeSheet(){ mask.classList.remove('show'); document.body.style.overflow=''; }
+function showCfg(){
+  var c=state.cfg;
+  var h = '<h2>参数设置<button class="x" data-action="closeSheet">×</button></h2>' +
+    '<div class="sub" style="margin-bottom:12px">默认按建行活动海报：3期 0.52%/期、6期 0.39%/期，满减 = 金额 × 6% − 4 元。如活动调整可在此修改。</div>' +
+    '<div class="field"><label>3期费率（% / 期）</label><input type="number" class="small" id="r3Inp" step="0.01" min="0" value="'+c.r3+'"></div>' +
+    '<div class="field"><label>6期费率（% / 期）</label><input type="number" class="small" id="r6Inp" step="0.01" min="0" value="'+c.r6+'"></div>' +
+    '<div class="field"><label>满减比例（%）</label><input type="number" class="small" id="drInp" step="0.1" min="0" value="'+c.discRate+'"></div>' +
+    '<div class="field"><label>满减固定减免（元）</label><input type="number" class="small" id="dfInp" step="1" min="0" value="'+c.discFix+'"></div>' +
+    '<div class="row"><button class="btn" style="flex:1" data-action="applyCfg">保存参数</button>' +
+    '<button class="btn line" style="flex:1" data-action="resetCfg">恢复默认</button></div>';
+  openSheet(h);
+}
+function showHistory(){
+  var h='<h2>测算历史（'+state.history.length+'）<button class="x" data-action="closeSheet">×</button></h2>';
+  if(!state.history.length) h+='<div class="empty">还没有保存的测算记录</div>';
+  else state.history.slice().reverse().forEach(function(it,idx){
+    var real=state.history.length-1-idx;
+    h+='<div class="item"><div class="tt"><b>¥'+fmt(it.amount)+'</b><span>满减 '+fmt(it.disc)+' · 3期合计 '+fmt(it.f3t)+' · 6期合计 '+fmt(it.f6t)+'</span></div>' +
+       '<button class="mini" data-action="loadHis" data-i="'+real+'">载入</button>' +
+       '<button class="del" data-action="delHis" data-i="'+real+'">删除</button></div>';
+  });
+  h+='<button class="btn ghost" style="margin-top:14px" data-action="closeSheet">关闭</button>';
+  openSheet(h);
+}
+
+/* ===== 导出 ===== */
+function csvText(){
+  var rows=tableRows(), c=state.cfg;
+  var lines=['分期金额,满减金额,3期每期,3期合计,6期每期,6期合计'];
+  lines.push('3期费率,'+c.r3+'%/期,6期费率,'+c.r6+'%/期');
+  rows.forEach(function(r){ lines.push([r.amount,fmt(r.disc),fmt(r.f3p),fmt(r.f3t),fmt(r.f6p),fmt(r.f6t)].join(',')); });
+  return '\ufeff'+lines.join('\r\n');
+}
+function exportCSV(){
+  var blob=new Blob([csvText()],{type:'text/csv;charset=utf-8'});
+  var u=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=u; a.download='建行分期手续费测算表.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},3000);
+  toast('已导出 CSV');
+}
+function copyResult(){
+  var r=rowFor(Number(state.amount)||0), c=state.cfg;
+  var txt='建行分期测算（3期 '+c.r3+'%/期，6期 '+c.r6+'%/期）\n'+
+    '分期金额：¥'+fmt(r.amount)+'，满减：'+fmt(r.disc)+'，分期本金：¥'+fmt(r.base)+'\n'+
+    '3期：每期手续费 '+fmt(r.f3p)+' 元，手续费合计 '+fmt(r.f3t)+' 元，每期应还 ¥'+fmt(r.pay3p)+'\n'+
+    '6期：每期手续费 '+fmt(r.f6p)+' 元，手续费合计 '+fmt(r.f6t)+' 元，每期应还 ¥'+fmt(r.pay6p)+'\n'+
+    '费率与费用以实际活动及页面展示为准';
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){toast('已复制测算结果');},function(){toast('复制失败');});
+  else toast('当前环境不支持复制');
+}
+
+/* ===== 事件 ===== */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-action]'); if(!el) return;
+  var a=el.dataset.action, v=el.dataset.v;
+  if(a==='amt'){
+    state.amount=Number(v)||0; save(); render();
+    var inp=document.getElementById('amtInp'); if(inp && Number(v)>=10000) toast('已带入 ¥'+v+'，按当前满减规则测算');
+    return;
+  }
+  if(a==='ov'){ state.oView=v; save(); render(); return; }
+  if(a==='cfg'){ showCfg(); return; }
+  if(a==='history'){ showHistory(); return; }
+  if(a==='closeSheet'){ closeSheet(); return; }
+  if(a==='applyCfg'){
+    var g=function(id){return parseFloat(document.getElementById(id).value);};
+    var r3=g('r3Inp'), r6=g('r6Inp'), dr=g('drInp'), df=g('dfInp');
+    if(isNaN(r3)||isNaN(r6)||isNaN(dr)||isNaN(df)){ toast('请填写完整数字'); return; }
+    state.cfg={r3:r3,r6:r6,discRate:dr,discFix:df};
+    save(); closeSheet(); render(); toast('参数已更新');
+    return;
+  }
+  if(a==='resetCfg'){ state.cfg=Object.assign({},DEF); save(); closeSheet(); render(); toast('已恢复默认参数'); return; }
+  if(a==='save'){
+    var r=rowFor(Number(state.amount)||0);
+    state.history.push({at:Date.now(),amount:r.amount,disc:r.disc,f3t:r.f3t,f6t:r.f6t});
+    if(state.history.length>30) state.history.shift();
+    save(); toast('已保存到历史'); return;
+  }
+  if(a==='loadHis'){
+    var it=state.history[Number(el.dataset.i)];
+    if(it){ state.amount=it.amount; save(); closeSheet(); render(); toast('已载入'); }
+    return;
+  }
+  if(a==='delHis'){ e.stopPropagation(); state.history.splice(Number(el.dataset.i),1); save(); showHistory(); return; }
+  if(a==='csv'){ exportCSV(); return; }
+  if(a==='copy'){ copyResult(); return; }
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='amtInp'){
+    var v=e.target.value, pos=e.target.selectionStart;
+    state.amount = v==='' ? '' : Number(v);
+    save(); render();
+    var ni=document.getElementById('amtInp');
+    if(ni){ ni.focus(); try{ni.setSelectionRange(pos,pos);}catch(err){} }
+  }
+});
+mask.addEventListener('click',function(e){ if(e.target===mask) closeSheet(); });
+
+load(); render();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
