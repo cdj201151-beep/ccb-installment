@@ -670,7 +670,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 铝金属 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 42毫米铝金属 GPS+蜂窝",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
@@ -684,7 +684,13 @@ var APPLE_CATS = [
             "price": 4199,
             "edu": 400,
             "after": 3799
-          },
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Series 12 · 46毫米铝金属 GPS+蜂窝",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
+        "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 4199,
@@ -700,7 +706,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 钛金属 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 42毫米钛金属 GPS+蜂窝",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
@@ -714,7 +720,13 @@ var APPLE_CATS = [
             "price": 6199,
             "edu": 600,
             "after": 5599
-          },
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Series 12 · 46毫米钛金属 GPS+蜂窝",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
+        "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 6199,
@@ -730,7 +742,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 陶瓷 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 42毫米陶瓷 GPS+蜂窝",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
@@ -738,7 +750,13 @@ var APPLE_CATS = [
             "price": 7499,
             "edu": 800,
             "after": 6699
-          },
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Series 12 · 46毫米陶瓷 GPS+蜂窝",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
+        "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 7899,
@@ -748,7 +766,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch Ultra 4 · 49毫米钛金属",
+        "name": "Apple Watch Ultra 4 · 49毫米钛金属 GPS+蜂窝",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-ultra",
         "opts": [
           {
@@ -778,7 +796,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch SE 3 · 铝金属 GPS",
+        "name": "Apple Watch SE 3 · 40毫米铝金属 GPS",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
         "opts": [
           {
@@ -786,7 +804,13 @@ var APPLE_CATS = [
             "price": 1999,
             "edu": 200,
             "after": 1799
-          },
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch SE 3 · 44毫米铝金属 GPS",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
+        "opts": [
           {
             "cap": "44毫米 运动型",
             "price": 2199,
@@ -796,7 +820,7 @@ var APPLE_CATS = [
         ]
       },
       {
-        "name": "Apple Watch SE 3 · 铝金属 GPS+蜂窝",
+        "name": "Apple Watch SE 3 · 40毫米铝金属 GPS+蜂窝",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
         "opts": [
           {
@@ -804,7 +828,13 @@ var APPLE_CATS = [
             "price": 2399,
             "edu": 200,
             "after": 2199
-          },
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch SE 3 · 44毫米铝金属 GPS+蜂窝",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
+        "opts": [
           {
             "cap": "44毫米 运动型",
             "price": 2599,

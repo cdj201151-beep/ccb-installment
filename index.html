@@ -24,7 +24,7 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
 .wrap.no-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .wrap.with-tabs{padding-bottom:calc(345px + env(safe-area-inset-bottom))}
-.wrap.with-net{padding-bottom:calc(390px + env(safe-area-inset-bottom))}
+.wrap.with-net{padding-bottom:calc(420px + env(safe-area-inset-bottom))}
 .wrap.with-ptab{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 .page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
 .page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
@@ -108,7 +108,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
 .fab.with-tabs{bottom:calc(320px + env(safe-area-inset-bottom))}
-.fab.with-net{bottom:calc(365px + env(safe-area-inset-bottom))}
+.fab.with-net{bottom:calc(390px + env(safe-area-inset-bottom))}
 .fab.with-ptab{bottom:calc(222px + env(safe-area-inset-bottom))}
 .fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
 .fab svg{width:19px;height:19px}
@@ -138,6 +138,9 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .etab.disabled{opacity:.5;filter:grayscale(.6)}
 /* 蜂窝 / 非蜂窝 两栏切换 */
 .net-strip{margin:0 -12px 8px;padding:0 12px}
+.net-strip .lbl{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--sub);margin:0 0 6px}
+.net-strip .lbl span{font-weight:700}
+.net-strip .lbl em{font-style:normal;color:var(--blue-ink)}
 .net-strip .scroll{display:flex;gap:8px}
 .ntab{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:12px;padding:7px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06)}
 .ntab b{display:block;font-size:12.5px;font-weight:800}
@@ -188,6 +191,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .cap-btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4;font-family:inherit;color:var(--ink);position:relative}
 .cap-btn b{display:block;font-size:15px;color:var(--blue-ink);margin-top:2px;font-variant-numeric:tabular-nums}
 .cap-btn em{font-style:normal;color:var(--sub);font-size:11px}
+.cap-btn em.edu-tip{color:#9A7B2E;font-weight:600}
 .cap-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .cap-btn.on b,.cap-btn.on em{color:#fff}
 .cap-btn.on:after{content:'✓';position:absolute;right:9px;top:7px;font-size:14px;font-weight:800}
@@ -322,9 +326,14 @@ function allowEdu(){ return getCat().id!=='iphone'; }
 function modelIdx(){ var list=visibleDevices(), i=Number(state.devModel); return (i>=0 && i<list.length)?i:0; }
 function shortModel(name){
   var s=String(name||''), parts=s.split(' · ');
-  var head=parts[0].replace(/^(Apple Watch |iPhone )/,'');
+  if(s.indexOf('Apple Watch ')===0){
+    var w=parts[0].replace('Apple Watch ','').replace(/^Series /,'S').replace(/^Ultra /,'Ultra ');
+    var detail=(parts[1]||'').replace(/\s*GPS(\+蜂窝)?\s*/,'').replace('毫米','').replace('铝金属','铝').replace('钛金属','钛');
+    return (w+' '+detail+' '+(/GPS\+蜂窝/.test(s)?'蜂窝':'GPS')).trim();
+  }
+  var head=parts[0].replace(/^iPhone /,'');
   var tail=(parts[1]||'').replace(/(无线局域网|蜂窝网络)/,'').trim();
-  if(tail && (s.indexOf('Apple Watch ')===0 || !/^\d/.test(tail))) head+=' '+tail;
+  if(tail && !/^\d/.test(tail)) head+=' '+tail;
   return head.trim();
 }
 function getDevOpt(){
@@ -413,8 +422,9 @@ function viewDev(){
     '<div class="sub" style="margin:-4px 0 10px">'+esc(offerName())+' · 起售 ¥'+fmt(min)+(state.offer==='retail'?' · '+PRICE_DATE:'')+'</div>' +
     '<div class="cap-list">' + cur.opts.map(function(o){
       var p=optPrice(o), save=state.offer==='edu' ? Math.max(0,Math.round((o.price-p)*100)/100) : 0;
+      var eduTip = (state.offer!=='edu' && o.after!=null && o.after<o.price) ? '<em class="edu-tip">教育价 ¥'+fmt(o.after)+'</em>' : '';
       return '<button class="cap-btn'+(state.dev===o.id?' on':'')+'" data-action="dev" data-v="'+o.id+'">'+esc(o.cap)+'<b>¥'+fmt(p)+'</b>' +
-        (save>0?'<em>省 ¥'+fmt(save)+'</em>':'')+'</button>';
+        (save>0?'<em>省 ¥'+fmt(save)+'</em>':eduTip)+'</button>';
     }).join('') + '</div>' +
     '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+list.length+' · 左右滑动下方机型栏切换</div></div>';
 
@@ -429,7 +439,7 @@ function viewDev(){
       return '<button class="ctab'+(c.id===state.cat?' on':'')+'" data-action="cat" data-v="'+c.id+'" style="'+(CT_STYLE[c.id]||'')+'">' +
         '<span class="ci">'+(CAT_ICON[c.id]||ICON.iphone)+'</span>'+esc(c.name)+'</button>';
     }).join('') + '</div></div>';
-  var netTabs = hasNetTab() ? '<div class="net-strip"><div class="scroll">' + NETS.map(function(n){
+  var netTabs = hasNetTab() ? '<div class="net-strip"><div class="lbl"><span>机型版本</span><em>'+(state.net==='cell'?'蜂窝网络':'无线局域网')+'</em></div><div class="scroll">' + NETS.map(function(n){
       return '<button class="ntab'+(state.net===n.id?' on':'')+'" data-action="net" data-v="'+n.id+'"><b>'+n.name+'</b><span>'+n.sub+'</span></button>';
     }).join('') + '</div></div>' : '';
   var modelTabs = '<div class="model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 机型</span><em>'+(idx+1)+' / '+list.length+'</em></div>' +
@@ -437,7 +447,7 @@ function viewDev(){
       var m=999999999; d.opts.forEach(function(o){ var p=optPrice(o); if(p<m) m=p; });
       return '<button class="mtab'+(i===idx?' on':'')+'" data-action="model" data-v="'+i+'"><b>'+esc(shortModel(d.name))+'</b><span>¥'+fmt(m)+' 起</span></button>';
     }).join('') + '</div></div>';
-  return h + footbar(null,'pack',true,'', offerTabs + typeTabs + netTabs + modelTabs, dualBtns('dev'));
+  return h + footbar(null,'pack',true,'', offerTabs + typeTabs + modelTabs + netTabs, dualBtns('dev'));
 }
 function shortPack(name){
   var a=String(name||'').split(' · ');
