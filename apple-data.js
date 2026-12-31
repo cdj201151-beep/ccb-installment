@@ -145,482 +145,502 @@ var APPLE_CATS = [
     site: "https://www.apple.com.cn/shop/buy-ipad",
     devices: [
       {
-        "name": "iPad Pro 11英寸 · 无线局域网",
+        "name": "iPad Pro 11英寸",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-pro",
         "opts": [
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 10799,
             "edu": 900,
             "after": 9899,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 12499,
             "edu": 900,
             "after": 11599,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线",
+            "cap": "1TB",
             "price": 15899,
             "edu": 900,
             "after": 14999,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线 · 纳米纹理",
+            "cap": "1TB · 纳米纹理",
             "price": 16699,
             "edu": 900,
             "after": 15799,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "2TB 无线",
+            "cap": "2TB",
             "price": 20099,
             "edu": 900,
             "after": 19199,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "2TB 无线 · 纳米纹理",
+            "cap": "2TB · 纳米纹理",
             "price": 20899,
             "edu": 900,
             "after": 19999,
-            "mem": "16GB"
-          }
-        ]
-      },
-      {
-        "name": "iPad Pro 11英寸 · 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-pro",
-        "opts": [
+            "mem": "16GB",
+            "net": "wifi"
+          },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 12499,
             "edu": 900,
             "after": 11599,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 14199,
             "edu": 900,
             "after": 13299,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝",
+            "cap": "1TB",
             "price": 17599,
             "edu": 900,
             "after": 16699,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝 · 纳米纹理",
+            "cap": "1TB · 纳米纹理",
             "price": 18399,
             "edu": 900,
             "after": 17499,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "2TB 蜂窝",
+            "cap": "2TB",
             "price": 21799,
             "edu": 900,
             "after": 20899,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "2TB 蜂窝 · 纳米纹理",
+            "cap": "2TB · 纳米纹理",
             "price": 22599,
             "edu": 900,
             "after": 21699,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad Pro 13英寸 · 无线局域网",
+        "name": "iPad Pro 13英寸",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-pro",
         "opts": [
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 13299,
             "edu": 900,
             "after": 12399,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 14999,
             "edu": 900,
             "after": 14099,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线",
+            "cap": "1TB",
             "price": 18399,
             "edu": 900,
             "after": 17499,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线 · 纳米纹理",
+            "cap": "1TB · 纳米纹理",
             "price": 19199,
             "edu": 900,
             "after": 18299,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "2TB 无线",
+            "cap": "2TB",
             "price": 22599,
             "edu": 900,
             "after": 21699,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "wifi"
           },
           {
-            "cap": "2TB 无线 · 纳米纹理",
+            "cap": "2TB · 纳米纹理",
             "price": 23399,
             "edu": 900,
             "after": 22499,
-            "mem": "16GB"
-          }
-        ]
-      },
-      {
-        "name": "iPad Pro 13英寸 · 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-pro",
-        "opts": [
+            "mem": "16GB",
+            "net": "wifi"
+          },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 14999,
             "edu": 900,
             "after": 14099,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 16699,
             "edu": 900,
             "after": 15799,
-            "mem": "12GB"
+            "mem": "12GB",
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝",
+            "cap": "1TB",
             "price": 20099,
             "edu": 900,
             "after": 19199,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝 · 纳米纹理",
+            "cap": "1TB · 纳米纹理",
             "price": 20899,
             "edu": 900,
             "after": 19999,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "2TB 蜂窝",
+            "cap": "2TB",
             "price": 24299,
             "edu": 900,
             "after": 23399,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           },
           {
-            "cap": "2TB 蜂窝 · 纳米纹理",
+            "cap": "2TB · 纳米纹理",
             "price": 25099,
             "edu": 900,
             "after": 24199,
-            "mem": "16GB"
+            "mem": "16GB",
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad Air 11英寸 · 无线局域网",
+        "name": "iPad Air 11英寸",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-air",
         "opts": [
           {
-            "cap": "128GB 无线",
+            "cap": "128GB",
             "price": 5999,
             "edu": 400,
-            "after": 5599
+            "after": 5599,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 6499,
             "edu": 400,
-            "after": 6099
+            "after": 6099,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 8199,
             "edu": 400,
-            "after": 7799
+            "after": 7799,
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线",
+            "cap": "1TB",
             "price": 10699,
             "edu": 400,
-            "after": 10299
-          }
-        ]
-      },
-      {
-        "name": "iPad Air 11英寸 · 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-air",
-        "opts": [
-          {
-            "cap": "128GB 蜂窝",
-            "price": 7299,
-            "edu": 400,
-            "after": 6899
+            "after": 10299,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "128GB",
+            "price": 7299,
+            "edu": 400,
+            "after": 6899,
+            "net": "cell"
+          },
+          {
+            "cap": "256GB",
             "price": 7799,
             "edu": 400,
-            "after": 7399
+            "after": 7399,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 9499,
             "edu": 400,
-            "after": 9099
+            "after": 9099,
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝",
+            "cap": "1TB",
             "price": 11999,
             "edu": 400,
-            "after": 11599
+            "after": 11599,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad Air 13英寸 · 无线局域网",
+        "name": "iPad Air 13英寸",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-air",
         "opts": [
           {
-            "cap": "128GB 无线",
+            "cap": "128GB",
             "price": 7699,
             "edu": 400,
-            "after": 7299
+            "after": 7299,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 8199,
             "edu": 400,
-            "after": 7799
+            "after": 7799,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 9899,
             "edu": 400,
-            "after": 9499
+            "after": 9499,
+            "net": "wifi"
           },
           {
-            "cap": "1TB 无线",
+            "cap": "1TB",
             "price": 12399,
             "edu": 400,
-            "after": 11999
-          }
-        ]
-      },
-      {
-        "name": "iPad Air 13英寸 · 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-air",
-        "opts": [
+            "after": 11999,
+            "net": "wifi"
+          },
           {
-            "cap": "128GB 蜂窝",
+            "cap": "128GB",
             "price": 8999,
             "edu": 400,
-            "after": 8599
+            "after": 8599,
+            "net": "cell"
           },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 9499,
             "edu": 400,
-            "after": 9099
+            "after": 9099,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 11199,
             "edu": 400,
-            "after": 10799
+            "after": 10799,
+            "net": "cell"
           },
           {
-            "cap": "1TB 蜂窝",
+            "cap": "1TB",
             "price": 13699,
             "edu": 400,
-            "after": 13299
+            "after": 13299,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad (A16) 11英寸 · 无线局域网",
+        "name": "iPad (A16) 11英寸",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad",
         "opts": [
           {
-            "cap": "128GB 无线",
+            "cap": "128GB",
             "price": 3799,
             "edu": 200,
-            "after": 3599
+            "after": 3599,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 4299,
             "edu": 200,
-            "after": 4099
+            "after": 4099,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 5999,
             "edu": 200,
-            "after": 5799
-          }
-        ]
-      },
-      {
-        "name": "iPad (A16) 11英寸 · 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad",
-        "opts": [
+            "after": 5799,
+            "net": "wifi"
+          },
           {
-            "cap": "128GB 蜂窝",
+            "cap": "128GB",
             "price": 5099,
             "edu": 200,
-            "after": 4899
+            "after": 4899,
+            "net": "cell"
           },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 5599,
             "edu": 200,
-            "after": 5399
+            "after": 5399,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 7299,
             "edu": 200,
-            "after": 7099
+            "after": 7099,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad mini · A20 Pro 无线局域网",
+        "name": "iPad mini · A20 Pro",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini",
         "opts": [
           {
-            "cap": "128GB 无线",
+            "cap": "128GB",
             "price": 5499,
             "edu": 400,
-            "after": 5099
+            "after": 5099,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 6299,
             "edu": 400,
-            "after": 5899
+            "after": 5899,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线 · 纳米纹理",
+            "cap": "256GB · 纳米纹理",
             "price": 7099,
             "edu": 400,
-            "after": 6699
+            "after": 6699,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 7999,
             "edu": 800,
-            "after": 7199
+            "after": 7199,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线 · 纳米纹理",
+            "cap": "512GB · 纳米纹理",
             "price": 8799,
             "edu": 800,
-            "after": 7999
-          }
-        ]
-      },
-      {
-        "name": "iPad mini · A20 Pro 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini",
-        "opts": [
+            "after": 7999,
+            "net": "wifi"
+          },
           {
-            "cap": "128GB 蜂窝",
+            "cap": "128GB",
             "price": 6799,
             "edu": 400,
-            "after": 6399
+            "after": 6399,
+            "net": "cell"
           },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 7599,
             "edu": 400,
-            "after": 7199
+            "after": 7199,
+            "net": "cell"
           },
           {
-            "cap": "256GB 蜂窝 · 纳米纹理",
+            "cap": "256GB · 纳米纹理",
             "price": 8399,
             "edu": 800,
-            "after": 7599
+            "after": 7599,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 9299,
             "edu": 800,
-            "after": 8499
+            "after": 8499,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝 · 纳米纹理",
+            "cap": "512GB · 纳米纹理",
             "price": 10099,
             "edu": 800,
-            "after": 9299
+            "after": 9299,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "iPad mini · A17 Pro 无线局域网",
+        "name": "iPad mini · A17 Pro",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini",
         "opts": [
           {
-            "cap": "128GB 无线",
+            "cap": "128GB",
             "price": 4799,
             "edu": 400,
-            "after": 4399
+            "after": 4399,
+            "net": "wifi"
           },
           {
-            "cap": "256GB 无线",
+            "cap": "256GB",
             "price": 5299,
             "edu": 400,
-            "after": 4899
+            "after": 4899,
+            "net": "wifi"
           },
           {
-            "cap": "512GB 无线",
+            "cap": "512GB",
             "price": 6999,
             "edu": 400,
-            "after": 6599
-          }
-        ]
-      },
-      {
-        "name": "iPad mini · A17 Pro 蜂窝网络",
-        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini",
-        "opts": [
+            "after": 6599,
+            "net": "wifi"
+          },
           {
-            "cap": "128GB 蜂窝",
+            "cap": "128GB",
             "price": 6099,
             "edu": 400,
-            "after": 5699
+            "after": 5699,
+            "net": "cell"
           },
           {
-            "cap": "256GB 蜂窝",
+            "cap": "256GB",
             "price": 6599,
             "edu": 400,
-            "after": 6199
+            "after": 6199,
+            "net": "cell"
           },
           {
-            "cap": "512GB 蜂窝",
+            "cap": "512GB",
             "price": 8299,
             "edu": 400,
-            "after": 7899
+            "after": 7899,
+            "net": "cell"
           }
         ]
       }
@@ -634,212 +654,243 @@ var APPLE_CATS = [
     site: "https://www.apple.com.cn/shop/buy-watch",
     devices: [
       {
-        "name": "Apple Watch Series 12 · 42毫米铝金属 GPS",
+        "name": "Apple Watch Series 12 · 42毫米铝金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "42毫米 运动型",
             "price": 2999,
             "edu": 300,
-            "after": 2699
+            "after": 2699,
+            "net": "wifi"
           },
           {
             "cap": "42毫米 米兰尼斯",
             "price": 3399,
             "edu": 300,
-            "after": 3099
+            "after": 3099,
+            "net": "wifi"
+          },
+          {
+            "cap": "42毫米 运动型",
+            "price": 3799,
+            "edu": 400,
+            "after": 3399,
+            "net": "cell"
+          },
+          {
+            "cap": "42毫米 米兰尼斯",
+            "price": 4199,
+            "edu": 400,
+            "after": 3799,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 46毫米铝金属 GPS",
+        "name": "Apple Watch Series 12 · 46毫米铝金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 3399,
             "edu": 300,
-            "after": 3099
+            "after": 3099,
+            "net": "wifi"
           },
           {
             "cap": "46毫米 米兰尼斯",
             "price": 3799,
             "edu": 300,
-            "after": 3499
-          }
-        ]
-      },
-      {
-        "name": "Apple Watch Series 12 · 42毫米铝金属 GPS+蜂窝",
-        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
-        "opts": [
-          {
-            "cap": "42毫米 运动型",
-            "price": 3799,
-            "edu": 400,
-            "after": 3399
+            "after": 3499,
+            "net": "wifi"
           },
-          {
-            "cap": "42毫米 米兰尼斯",
-            "price": 4199,
-            "edu": 400,
-            "after": 3799
-          }
-        ]
-      },
-      {
-        "name": "Apple Watch Series 12 · 46毫米铝金属 GPS+蜂窝",
-        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
-        "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 4199,
             "edu": 400,
-            "after": 3799
+            "after": 3799,
+            "net": "cell"
           },
           {
             "cap": "46毫米 米兰尼斯",
             "price": 4599,
             "edu": 400,
-            "after": 4199
+            "after": 4199,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 42毫米钛金属 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 42毫米钛金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "42毫米 运动型",
             "price": 5799,
             "edu": 600,
-            "after": 5199
+            "after": 5199,
+            "net": "cell"
           },
           {
             "cap": "42毫米 米兰尼斯",
             "price": 6199,
             "edu": 600,
-            "after": 5599
+            "after": 5599,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 46毫米钛金属 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 46毫米钛金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 6199,
             "edu": 600,
-            "after": 5599
+            "after": 5599,
+            "net": "cell"
           },
           {
             "cap": "46毫米 米兰尼斯",
             "price": 6599,
             "edu": 600,
-            "after": 5999
+            "after": 5999,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 42毫米陶瓷 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 42毫米陶瓷",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "42毫米 运动型",
             "price": 7499,
             "edu": 800,
-            "after": 6699
+            "after": 6699,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Series 12 · 46毫米陶瓷 GPS+蜂窝",
+        "name": "Apple Watch Series 12 · 46毫米陶瓷",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch",
         "opts": [
           {
             "cap": "46毫米 运动型",
             "price": 7899,
             "edu": 800,
-            "after": 7099
+            "after": 7099,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch Ultra 4 · 49毫米钛金属 GPS+蜂窝",
+        "name": "Apple Watch Ultra 4 · 49毫米钛金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-ultra",
         "opts": [
           {
             "cap": "49毫米 野径回环式",
             "price": 6499,
             "edu": 700,
-            "after": 5799
+            "after": 5799,
+            "net": "cell"
           },
           {
             "cap": "49毫米 米兰尼斯",
             "price": 7499,
             "edu": 700,
-            "after": 6799
+            "after": 6799,
+            "net": "cell"
           },
           {
             "cap": "49毫米 海洋",
             "price": 6499,
             "edu": 700,
-            "after": 5799
+            "after": 5799,
+            "net": "cell"
           },
           {
             "cap": "49毫米 高山回环式",
             "price": 6499,
             "edu": 700,
-            "after": 5799
+            "after": 5799,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch SE 3 · 40毫米铝金属 GPS",
+        "name": "Apple Watch SE 3 · 40毫米铝金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
         "opts": [
           {
             "cap": "40毫米 运动型",
             "price": 1999,
             "edu": 200,
-            "after": 1799
+            "after": 1799,
+            "net": "wifi"
+          },
+          {
+            "cap": "40毫米 运动型",
+            "price": 2399,
+            "edu": 200,
+            "after": 2199,
+            "net": "cell"
           }
         ]
       },
       {
-        "name": "Apple Watch SE 3 · 44毫米铝金属 GPS",
+        "name": "Apple Watch SE 3 · 44毫米铝金属",
         "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
         "opts": [
           {
             "cap": "44毫米 运动型",
             "price": 2199,
             "edu": 200,
-            "after": 1999
-          }
-        ]
-      },
-      {
-        "name": "Apple Watch SE 3 · 40毫米铝金属 GPS+蜂窝",
-        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
-        "opts": [
-          {
-            "cap": "40毫米 运动型",
-            "price": 2399,
-            "edu": 200,
-            "after": 2199
-          }
-        ]
-      },
-      {
-        "name": "Apple Watch SE 3 · 44毫米铝金属 GPS+蜂窝",
-        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-se",
-        "opts": [
+            "after": 1999,
+            "net": "wifi"
+          },
           {
             "cap": "44毫米 运动型",
             "price": 2599,
             "edu": 200,
-            "after": 2399
+            "after": 2399,
+            "net": "cell"
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Hermès Series 12 · 42毫米钛金属",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-hermes",
+        "opts": [
+          {
+            "cap": "钛金属 · Hermès 表带",
+            "price": 11899,
+            "net": "cell"
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Hermès Series 12 · 46毫米钛金属",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-hermes",
+        "opts": [
+          {
+            "cap": "钛金属 · Hermès 表带",
+            "price": 12299,
+            "net": "cell"
+          }
+        ]
+      },
+      {
+        "name": "Apple Watch Hermès Ultra 4 · 49毫米钛金属",
+        "url": "https://www.apple.com.cn/shop/buy-watch/apple-watch-hermes-ultra",
+        "opts": [
+          {
+            "cap": "钛金属 · Hermès 表带",
+            "price": 12699,
+            "net": "cell"
           }
         ]
       }
@@ -1251,6 +1302,72 @@ var APPLE_CATS = [
             "mem": "36GB",
             "edu": 1600,
             "after": 18399
+          }
+        ]
+      },
+      {
+        "name": "Studio Display",
+        "url": "https://www.apple.com.cn/shop/buy-mac/studio-display",
+        "opts": [
+          {
+            "cap": "可调倾斜度的支架",
+            "price": 11999,
+            "edu": 750,
+            "after": 11249
+          },
+          {
+            "cap": "VESA支架转换器",
+            "price": 11999,
+            "edu": 750,
+            "after": 11249
+          },
+          {
+            "cap": "纳米纹理 · 可调倾斜度的支架",
+            "price": 14499,
+            "edu": 760,
+            "after": 13739
+          },
+          {
+            "cap": "纳米纹理 · VESA支架转换器",
+            "price": 14499,
+            "edu": 760,
+            "after": 13739
+          },
+          {
+            "cap": "可调倾斜度及高度的支架",
+            "price": 14999,
+            "edu": 750,
+            "after": 14249
+          }
+        ]
+      },
+      {
+        "name": "Studio Display XDR",
+        "url": "https://www.apple.com.cn/shop/buy-mac/studio-display-xdr",
+        "opts": [
+          {
+            "cap": "VESA支架转换器",
+            "price": 21999,
+            "edu": 760,
+            "after": 21239
+          },
+          {
+            "cap": "纳米纹理 · VESA支架转换器",
+            "price": 24499,
+            "edu": 770,
+            "after": 23729
+          },
+          {
+            "cap": "可调倾斜度及高度的支架",
+            "price": 24999,
+            "edu": 760,
+            "after": 24239
+          },
+          {
+            "cap": "纳米纹理 · 可调倾斜度及高度的支架",
+            "price": 27499,
+            "edu": 770,
+            "after": 26729
           }
         ]
       }

@@ -191,7 +191,15 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .cap-btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4;font-family:inherit;color:var(--ink);position:relative}
 .cap-btn b{display:block;font-size:15px;color:var(--blue-ink);margin-top:2px;font-variant-numeric:tabular-nums}
 .cap-btn em{font-style:normal;color:var(--sub);font-size:11px}
-.cap-btn em.edu-tip{color:#9A7B2E;font-weight:600}
+.cap-btn em.save{color:#0F9D72;font-weight:700}
+.cap-btn s{font-size:11px;color:var(--sub);text-decoration:line-through;margin-left:6px;font-weight:600}
+.cap-btn.on s{color:rgba(255,255,255,.75)}
+.cap-btn.on em.save{color:#fff}
+.nonet{background:#FFF6E6;border:1px dashed #E8B45A;color:#8A5B00;border-radius:11px;padding:12px 12px;font-size:12.5px;font-weight:700;line-height:1.6}
+.linkbtn{border:0;background:transparent;color:var(--blue-ink);font-weight:800;text-decoration:underline;font-family:inherit;font-size:12.5px;cursor:pointer;padding:0 2px}
+.mtab.dim{opacity:.62}
+.mtab.dim b{font-weight:700}
+.ntag{font-style:normal;font-size:10.5px;font-weight:700;color:var(--blue-ink);background:rgba(0,102,179,.08);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:1px}
 .cap-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .cap-btn.on b,.cap-btn.on em{color:#fff}
 .cap-btn.on:after{content:'✓';position:absolute;right:9px;top:7px;font-size:14px;font-weight:800}
@@ -300,12 +308,20 @@ function load(){
     list.forEach(function(d){ d.opts.forEach(function(o){ ids.push(o.id); }); });
     if(state.dev && ids.indexOf(state.dev)<0) state.dev='';
     if(state.devModel==null || state.devModel<0 || state.devModel>=list.length) state.devModel=0;
-    if(!state.dev && list[0]) state.dev=list[0].opts[0].id;
     if(state.dev){
       for(var mi=0;mi<list.length;mi++){
-        if(list[mi].opts.some(function(o){return o.id===state.dev;})){ state.devModel=mi; break; }
+        var hit=false;
+        list[mi].opts.forEach(function(o){ if(o.id===state.dev && o.net) hit=o.net; });
+        if(list[mi].opts.some(function(o){return o.id===state.dev;})){ state.devModel=mi; if(hit) state.net=hit; break; }
       }
     }
+    if(!state.dev){
+      var idx0=0, found=false;
+      for(var di=0;di<list.length;di++){ if(devOpts(list[di]).length){ idx0=di; found=true; break; } }
+      state.devModel=idx0;
+      if(list[idx0]) state.dev=devOpts(list[idx0])[0].id;
+    }
+    if(!state.dev){ var _f=devOpts(list[modelIdx()]); if(_f.length) state.dev=_f[0].id; }
     var pids=cat.packs.map(function(x){return x.id;});
     if(state.pack && pids.indexOf(state.pack)<0) state.pack='';
     if(!state.viewPack || pids.indexOf(state.viewPack)<0) state.viewPack=state.pack || (cat.packs[0]?cat.packs[0].id:'');
@@ -313,23 +329,25 @@ function load(){
 }
 function getCat(){ for(var i=0;i<APPLE_CATS.length;i++) if(APPLE_CATS[i].id===state.cat) return APPLE_CATS[i]; return APPLE_CATS[0]; }
 function hasNetTab(){ var id=getCat().id; return id==='ipad' || id==='watch'; }
-function visibleDevices(c){
-  c = c || getCat();
-  if(c.id==='ipad') return c.devices.filter(function(d){ return state.net==='cell' ? /蜂窝网络/.test(d.name) : /无线局域网/.test(d.name); });
-  if(c.id==='watch') return c.devices.filter(function(d){
-    var cell = /GPS\+蜂窝/.test(d.name) || /Ultra 4/.test(d.name);
-    return state.net==='cell' ? cell : !cell;
-  });
-  return c.devices;
+/* 机型列表始终为全部型号；蜂窝 / 非蜂窝只过滤同一机型的规格与价格 */
+function visibleDevices(c){ return (c || getCat()).devices; }
+function devOpts(d){
+  if(!d || !d.opts) return [];
+  var any=false, out=[];
+  d.opts.forEach(function(o){ if(o.net) any=true; });
+  if(!any) return d.opts;
+  d.opts.forEach(function(o){ if(o.net===state.net) out.push(o); });
+  return out;
 }
+function hasNet(d){ return devOpts(d).length > 0; }
 function allowEdu(){ return getCat().id!=='iphone'; }
 function modelIdx(){ var list=visibleDevices(), i=Number(state.devModel); return (i>=0 && i<list.length)?i:0; }
 function shortModel(name){
   var s=String(name||''), parts=s.split(' · ');
   if(s.indexOf('Apple Watch ')===0){
-    var w=parts[0].replace('Apple Watch ','').replace(/^Series /,'S').replace(/^Ultra /,'Ultra ');
-    var detail=(parts[1]||'').replace(/\s*GPS(\+蜂窝)?\s*/,'').replace('毫米','').replace('铝金属','铝').replace('钛金属','钛');
-    return (w+' '+detail+' '+(/GPS\+蜂窝/.test(s)?'蜂窝':'GPS')).trim();
+    var w=parts[0].replace('Apple Watch ','').replace('Hermès Series ','H S').replace('Hermès Ultra ','H Ultra ').replace(/^H Ultra /,'H Ultra ').replace(/^Series /,'S').replace(/^Ultra /,'Ultra ');
+    var detail=(parts[1]||'').replace(/\s*GPS(\+蜂窝)?\s*/,'').replace('毫米','').replace('铝金属','铝').replace('钛金属','钛').replace('陶瓷','陶瓷');
+    return (w+' '+detail).trim();
   }
   var head=parts[0].replace(/^iPhone /,'');
   var tail=(parts[1]||'').replace(/(无线局域网|蜂窝网络)/,'').trim();
@@ -338,9 +356,11 @@ function shortModel(name){
 }
 function getDevOpt(){
   var list=visibleDevices();
-  for(var i=0;i<list.length;i++)
-    for(var j=0;j<list[i].opts.length;j++)
-      if(list[i].opts[j].id===state.dev) return {d:list[i], o:list[i].opts[j]};
+  for(var i=0;i<list.length;i++){
+    var opts=devOpts(list[i]);
+    for(var j=0;j<opts.length;j++)
+      if(opts[j].id===state.dev) return {d:list[i], o:opts[j]};
+  }
   return null;
 }
 function getPack(){
@@ -414,19 +434,28 @@ var CT_STYLE = {
   mac   :'--c1:#F5B648;--c2:#E07A2E'
 };
 function viewDev(){
-  var cat=getCat(), list=visibleDevices(cat), idx=modelIdx(), cur=list[idx] || list[0] || {name:'',url:'#',opts:[]};
+  var cat=getCat(), list=visibleDevices(cat), idx=modelIdx(), cur=list[idx] || {name:'',url:'#',opts:[]};
+  var opts=devOpts(cur);
   var min = 999999999;
-  cur.opts.forEach(function(o){ var p=optPrice(o); if(p<min) min=p; });
+  opts.forEach(function(o){ var p=optPrice(o); if(p<min) min=p; });
+  var noNet = !opts.length;
+  var noEdu = state.offer==='edu' && opts.length>0 && !opts.some(function(o){ return o.after!=null; });
   var h = '<div class="step-head"><h2>① 选择主机</h2><p>先选优惠方案与主机类型，再滑动选机型、点选容量 / 内存</p></div>';
   h += '<div class="card"><div class="dev-head"><b>'+esc(cur.name)+'</b><a href="'+cur.url+'" target="_blank" rel="noopener">官网 ↗</a></div>' +
-    '<div class="sub" style="margin:-4px 0 10px">'+esc(offerName())+' · 起售 ¥'+fmt(min)+(state.offer==='retail'?' · '+PRICE_DATE:'')+'</div>' +
-    '<div class="cap-list">' + cur.opts.map(function(o){
+    '<div class="sub" style="margin:-4px 0 10px">'+esc(offerName())+' · '+(noNet?'该机型仅提供蜂窝版':'起售 ¥'+fmt(min))+(state.offer==='retail'?' · '+PRICE_DATE:(noEdu?' · 该机型不参与教育优惠':''))+'</div>';
+  if(noNet){
+    h += '<div class="nonet">该机型官方仅提供蜂窝版，<button class="linkbtn" data-action="toCell">切换到蜂窝版</button>查看价格</div>';
+  }else{
+    h += '<div class="cap-list">' + opts.map(function(o){
       var p=optPrice(o), save=state.offer==='edu' ? Math.max(0,Math.round((o.price-p)*100)/100) : 0;
-      var eduTip = (state.offer!=='edu' && o.after!=null && o.after<o.price) ? '<em class="edu-tip">教育价 ¥'+fmt(o.after)+'</em>' : '';
-      return '<button class="cap-btn'+(state.dev===o.id?' on':'')+'" data-action="dev" data-v="'+o.id+'">'+esc(o.cap)+'<b>¥'+fmt(p)+'</b>' +
-        (save>0?'<em>省 ¥'+fmt(save)+'</em>':eduTip)+'</button>';
-    }).join('') + '</div>' +
-    '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+list.length+' · 左右滑动下方机型栏切换</div></div>';
+      var priceHtml = state.offer==='edu' && o.after!=null && o.after<o.price
+        ? '<s>¥'+fmt(o.price)+'</s><b>¥'+fmt(p)+'</b>'
+        : '<b>¥'+fmt(p)+'</b>';
+      return '<button class="cap-btn'+(state.dev===o.id?' on':'')+'" data-action="dev" data-v="'+o.id+'">'+esc(o.cap)+priceHtml +
+        (save>0?'<em class="save">省 ¥'+fmt(save)+'</em>':'')+'</button>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+list.length+' · 左右滑动下方机型栏切换</div></div>';
 
   var offerTabs = '<div class="offer-strip"><div class="lbl"><span>优惠方案 · 教育优惠</span><em>'+(allowEdu()?OFFERS.length+' 种方案':'iPhone 暂无教育优惠')+'</em></div>' +
     '<div class="scroll">' + OFFERS.map(function(of){
@@ -444,8 +473,10 @@ function viewDev(){
     }).join('') + '</div></div>' : '';
   var modelTabs = '<div class="model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 机型</span><em>'+(idx+1)+' / '+list.length+'</em></div>' +
     '<div class="scroll">' + list.map(function(d,i){
-      var m=999999999; d.opts.forEach(function(o){ var p=optPrice(o); if(p<m) m=p; });
-      return '<button class="mtab'+(i===idx?' on':'')+'" data-action="model" data-v="'+i+'"><b>'+esc(shortModel(d.name))+'</b><span>¥'+fmt(m)+' 起</span></button>';
+      var o2=devOpts(d), m=999999999;
+      o2.forEach(function(o){ var p=optPrice(o); if(p<m) m=p; });
+      var none=!o2.length;
+      return '<button class="mtab'+(i===idx?' on':'')+(none?' dim':'')+'" data-action="model" data-v="'+i+'"><b>'+esc(shortModel(d.name))+'</b><span>'+(none?'仅蜂窝版':'¥'+fmt(m)+' 起')+'</span></button>';
     }).join('') + '</div></div>';
   return h + footbar(null,'pack',true,'', offerTabs + typeTabs + modelTabs + netTabs, dualBtns('dev'));
 }
@@ -502,7 +533,7 @@ function viewOther(){
 function summaryCard(){
   var d=getDevOpt(), p=getPack(), psum=otherSum(), tot=appleTotal();
   return '<div class="card"><div class="sec-title"><b>已选清单</b><span class="tag g">'+esc(offerName())+'</span></div>' +
-    '<div class="chk-row"><span class="k">主机</span><span class="v">'+(d?esc(d.d.name+' · '+d.o.cap)+'<b>¥'+fmt(optPrice(d.o))+'</b>':'<span class="sub">未选</span>')+'</span></div>' +
+    '<div class="chk-row"><span class="k">主机</span><span class="v">'+(d?esc(d.d.name+' · '+d.o.cap)+(hasNetTab()?'<i class="ntag">'+(state.net==='cell'?'蜂窝版':'非蜂窝版')+'</i>':'')+'<b>¥'+fmt(optPrice(d.o))+'</b>':'<span class="sub">未选</span>')+'</span></div>' +
     '<div class="chk-row"><span class="k">配件套餐</span><span class="v">'+(p?esc(p.name)+'<b>¥'+fmt(p.price)+'</b>':'<span class="sub">未选</span>')+'</span></div>' +
     '<div class="chk-row"><span class="k">其他配件</span><span class="v"><b>¥'+fmt(psum)+'</b></span></div>' +
     '<div class="sum-bar"><div class="l">合计金额</div><div class="r">¥'+fmt(tot)+'</div></div></div>';
@@ -658,7 +689,7 @@ function copyResult(){
   var r=rowFor(Number(state.amount)||0), c=state.cfg;
   var d=getDevOpt(), p=getPack(), src='';
   if(d||p||otherSum()>0){
-    src='选配明细（'+offerName()+'）：'+getCat().name+'主机'+(d?' '+d.d.name+' '+d.o.cap+' ¥'+fmt(optPrice(d.o)):' 未选')+
+    src='选配明细（'+offerName()+'）：'+getCat().name+'主机'+(d?' '+d.d.name+' '+d.o.cap+(hasNetTab()?(state.net==='cell'?' 蜂窝版':' 非蜂窝版'):'')+' ¥'+fmt(optPrice(d.o)):' 未选')+
       '；配件套餐'+(p?' '+p.name+' ¥'+fmt(p.price):' 未选')+
       '；其他配件 ¥'+fmt(otherSum())+'\n';
   }
@@ -681,28 +712,39 @@ document.addEventListener('click',function(e){
     if(OFFERS.some(function(o){return o.id===v;})){ state.offer=v; syncFromApple(); }
     return;
   }
-  if(a==='net'){
-    if(NETS.some(function(n){return n.id===v;}) && state.net!==v){
-      state.net=v; state.devModel=0; state.dev='';
-      var vl=visibleDevices(getCat());
-      if(vl[0]) state.dev=vl[0].opts[0].id;
+  if(a==='net' || a==='toCell'){
+    var target = a==='toCell' ? 'cell' : v;
+    if(NETS.some(function(n){return n.id===target;}) && state.net!==target){
+      state.net=target;
+      var vl=visibleDevices(getCat()), mi0=modelIdx(), o0=devOpts(vl[mi0]||{});
+      if(!o0.length){
+        for(var k=0;k<vl.length;k++){ if(devOpts(vl[k]).length){ state.devModel=k; o0=devOpts(vl[k]); break; } }
+      }
+      state.dev = o0.length ? o0[0].id : '';
+      if(a==='toCell') toast('该机型仅提供蜂窝版，已切换');
     }
     syncFromApple(); return;
   }
   if(a==='cat'){
     if(state.cat!==v){ state.cat=v; state.net='wifi'; state.devModel=0; state.dev=''; state.pack=''; state.openPack=''; state.viewPack=''; state.extras=[]; state.otherAmt=0; }
     if(state.cat==='iphone' && state.offer==='edu') state.offer='retail';
-    var vl0=visibleDevices(getCat());
-    if(!state.dev && vl0[0]) state.dev=vl0[0].opts[0].id;
+    var vl0=visibleDevices(getCat()), oo0=devOpts(vl0[0]||{});
+    if(!state.dev && oo0.length) state.dev=oo0[0].id;
     state.step='dev'; syncFromApple(); return;
   }
   if(a==='model'){
     var mi=Number(v), list=visibleDevices();
     if(!isNaN(mi) && mi>=0 && mi<list.length){
+      var d=list[mi], dd=devOpts(d);
+      if(!dd.length){
+        /* 该机型仅蜂窝版：自动切到蜂窝版再选中 */
+        state.net='cell'; dd=devOpts(d);
+        if(dd.length) toast(shortModel(d.name)+' 仅提供蜂窝版，已切换');
+      }
       state.devModel=mi;
-      var d=list[mi], ok=false;
-      d.opts.forEach(function(o){ if(o.id===state.dev) ok=true; });
-      if(!ok) state.dev=d.opts[0].id;
+      var ok=false;
+      dd.forEach(function(o){ if(o.id===state.dev) ok=true; });
+      if(!ok && dd.length) state.dev=dd[0].id;
       syncFromApple();
     }
     return;
