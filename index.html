@@ -99,11 +99,54 @@ tr.pick td:first-child{background:var(--blue-soft)}
 .item .tt span{font-size:11.5px;color:var(--sub)}
 .del{border:0;background:#FFE9E7;color:#FF3B30;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
-.fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:15px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
+.fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
 .fab svg{width:19px;height:19px}
 .fab:active{transform:scale(.97)}
 .qr-box{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);text-align:center}
 .qr-box img{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}
+/* Apple 配件套餐 */
+.acard{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:9px;background:#fff}
+.acard:last-child{margin-bottom:0}
+.acard.sel{border-color:var(--blue);background:#F6FAFF;box-shadow:0 0 0 2px rgba(0,102,179,.09)}
+.apack-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.apack-h b{font-size:14px;font-weight:800;display:block}
+.apack-h .amt{text-align:right;flex:none}
+.apack-h .amt b{font-size:19px;color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.apack-h .amt span{display:block;font-size:11px;color:var(--sub)}
+.apack-meta{font-size:11.5px;color:var(--sub);margin-top:3px}
+.apack-meta em{font-style:normal;color:var(--green);font-weight:700}
+.apack-names{font-size:11.5px;color:var(--sub);margin-top:6px;line-height:1.5}
+.apack-btns{display:flex;gap:7px;margin-top:9px}
+.apack-btns .mini{flex:1;text-align:center}
+.aitem{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px dashed var(--line);font-size:12px}
+.aitem:first-of-type{border-top:0}
+.aitem .an{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.aitem .ap{color:var(--sub);font-size:11.5px;font-variant-numeric:tabular-nums}
+.aitem .ar{color:var(--blue-ink);font-weight:800;font-variant-numeric:tabular-nums}
+.aitem .add{border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue-ink);border-radius:7px;padding:4px 7px;font-size:11px;font-weight:700;cursor:pointer;flex:none}
+.pick-btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:800;cursor:pointer;flex:1}
+.pick-btn.on{background:var(--green);border-color:var(--green)}
+.sum-bar{background:linear-gradient(135deg,#EAF3FB,#F3F9FF);border:1px solid #CBE2F5;border-radius:12px;padding:10px 12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sum-bar .l{font-size:12px;color:var(--blue-ink);line-height:1.6}
+.sum-bar .l b{font-weight:800}
+.sum-bar .r{font-size:20px;font-weight:800;color:var(--blue-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ext-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11.5px;font-weight:600;margin:4px 4px 0 0}
+.ext-chip .x{border:0;background:none;color:#FF3B30;font-size:14px;font-weight:800;cursor:pointer;padding:0 1px;line-height:1}
+.src-tag{display:inline-block;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.dev-wrap{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px}
+.dev-row{background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:5px}
+.dev-row:last-child{margin-bottom:0}
+.dev-row .dn{font-size:13px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.dev-row .dn a{font-size:11px;color:var(--blue);text-decoration:none;font-weight:600;flex:none}
+.cap-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cap-btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:11.5px;font-weight:700;cursor:pointer;text-align:left;line-height:1.35;font-variant-numeric:tabular-nums}
+.cap-btn b{color:var(--blue-ink)}
+.cap-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cap-btn.on b{color:#fff}
+.apple-sub{display:flex;align-items:center;justify-content:space-between;margin:13px 0 7px;font-size:13px;font-weight:800;color:var(--blue-ink)}
+.apple-sub span{font-size:11.5px;color:var(--sub);font-weight:600}
+.apple-sub a{color:var(--blue);text-decoration:none;font-size:11.5px;font-weight:700}
+.ext-inp{font-size:16px!important;font-weight:700!important;padding:9px 11px!important}
 </style>
 </head>
 <body>
@@ -111,6 +154,7 @@ tr.pick td:first-child{background:var(--blue-soft)}
 <button class="fab" data-action="applyCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg> 办卡</button>
 <div id="toast"></div>
 <div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<script src="apple-data.js"></script>
 <script>
 /* ===== 官方测算表（照抄活动海报） ===== */
 var OFFICIAL = [
@@ -125,7 +169,9 @@ var OFFICIAL = [
 ];
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
-var state = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card' };
+var STATE_DEF = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card',
+  cat:'iphone', dev:'', pack:'', extras:[], otherAmt:0, openPack:'', fromApple:false };
+var state = Object.assign({}, STATE_DEF);
 var ui = { sheet:'' };
 
 var ICON = {
@@ -135,7 +181,46 @@ var ICON = {
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
 };
 
-function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) Object.assign(state,d); if(!state.cfg) state.cfg=Object.assign({},DEF); if(!state.history) state.history=[]; }catch(e){} }
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(d) Object.assign(state,STATE_DEF,d);
+    if(!state.cfg) state.cfg=Object.assign({},DEF);
+    if(!state.history) state.history=[];
+    if(!state.extras) state.extras=[];
+    if(!Array.isArray(APPLE_CATS)) return;
+    var cat=getCat(), ids=[];
+    cat.devices.forEach(function(d){ d.opts.forEach(function(o){ ids.push(o.id); }); });
+    if(state.dev && ids.indexOf(state.dev)<0) state.dev='';
+    var pids=cat.packs.map(function(x){return x.id;});
+    if(state.pack && pids.indexOf(state.pack)<0) state.pack='';
+  }catch(e){}
+}
+function getCat(){ for(var i=0;i<APPLE_CATS.length;i++) if(APPLE_CATS[i].id===state.cat) return APPLE_CATS[i]; return APPLE_CATS[0]; }
+function getDevOpt(){
+  var c=getCat();
+  for(var i=0;i<c.devices.length;i++)
+    for(var j=0;j<c.devices[i].opts.length;j++)
+      if(c.devices[i].opts[j].id===state.dev) return {d:c.devices[i], o:c.devices[i].opts[j]};
+  return null;
+}
+function getPack(){
+  var c=getCat();
+  for(var i=0;i<c.packs.length;i++) if(c.packs[i].id===state.pack) return c.packs[i];
+  return null;
+}
+function extrasSum(){ return state.extras.reduce(function(s,x){return s+(Number(x.price)||0);},0); }
+function otherSum(){ return (Number(state.otherAmt)||0)+extrasSum(); }
+function appleTotal(){
+  var d=getDevOpt(), p=getPack();
+  return (d?d.o.price:0)+(p?p.price:0)+otherSum();
+}
+function syncFromApple(){
+  var t=appleTotal();
+  if(t>0){ state.amount=t; state.fromApple=true; }
+  else state.fromApple=false;
+  save(); render();
+}
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
 function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2600); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -167,6 +252,57 @@ function tableRows(){
   return OFFICIAL.map(function(o){ return rowFor(o[0]); });
 }
 
+/* ===== Apple 品类选配：官网主机 + 配件套餐 + 其他配件 ===== */
+function renderApple(){
+  var cat=getCat(), devOpt=getDevOpt(), pack=getPack(), psum=otherSum(), tot=appleTotal();
+  var h = '<div class="card"><div class="sec-title"><b>Apple 品类选配</b><span class="tag">官网价 '+PRICE_DATE+'</span></div>' +
+    '<div class="sub" style="margin-bottom:9px">主机容量 + 对应品类配件套餐 + 其他配件金额，合计自动带入下方分期测算</div>' +
+    '<div class="tabs">' + APPLE_CATS.map(function(c){
+      return '<button data-action="cat" data-v="'+c.id+'" class="'+(c.id===state.cat?'on':'')+'">'+c.name+'</button>';
+    }).join('') + '</div>';
+
+  h += '<div class="apple-sub"><span>① 官网在售主机 · '+cat.name+'</span><a href="'+cat.site+'" target="_blank" rel="noopener">官网查看 ↗</a></div>';
+  h += '<div class="dev-wrap">' + cat.devices.map(function(d){
+    return '<div class="dev-row"><div class="dn"><span>'+esc(d.name)+'</span><a href="'+d.url+'" target="_blank" rel="noopener">官网</a></div>' +
+      '<div class="cap-list">' + d.opts.map(function(o){
+        var label = o.mem ? (o.cap+' · '+o.mem+'内存') : o.cap;
+        return '<button class="cap-btn'+(state.dev===o.id?' on':'')+'" data-action="dev" data-v="'+o.id+'">'+esc(label)+'<br><b>¥'+fmt(o.price)+'</b></button>';
+      }).join('') + '</div></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="apple-sub"><span>② '+cat.name+' 配件套餐</span><span>套餐价 / 零售总价</span></div>';
+  h += cat.packs.map(function(pk){
+    var on = state.pack===pk.id, open = state.openPack===pk.id;
+    var s = '<div class="acard'+(on?' sel':'')+'"><div class="apack-h"><div><b>'+esc(pk.name)+'</b>' +
+      '<div class="apack-meta">零售总价 ¥'+fmt(pk.total)+' · <em>立省 ¥'+fmt(pk.total-pk.price)+'</em> · '+esc(pk.note)+'</div></div>' +
+      '<div class="amt"><b>¥'+fmt(pk.price)+'</b><span>套餐价</span></div></div>' +
+      '<div class="apack-names">'+pk.items.map(function(it){return esc(it.n);}).join(' · ')+'</div>' +
+      '<div class="apack-btns"><button class="mini" data-action="togglePack" data-v="'+pk.id+'">'+(open?'收起明细':'查看明细')+'</button>' +
+      '<button class="pick-btn'+(on?' on':'')+'" data-action="pack" data-v="'+pk.id+'">'+(on?'✓ 已选此套餐':'选此套餐')+'</button></div>';
+    if(open){
+      s += '<div style="margin-top:8px">' + pk.items.map(function(it,idx){
+        return '<div class="aitem"><span class="an">'+esc(it.n)+'</span><span class="ap">零售 ¥'+fmt(it.retail)+'</span>' +
+          '<span class="ar">录单 ¥'+fmt(it.rec)+'</span><button class="add" data-action="addExtra" data-v="'+pk.id+'" data-i="'+idx+'">+加购</button></div>';
+      }).join('') + '</div>';
+    }
+    return s + '</div>';
+  }).join('');
+
+  h += '<div class="apple-sub"><span>③ 其他配件金额</span><span>手填或点明细 +加购</span></div>';
+  h += '<div class="field" style="margin-bottom:6px"><input type="number" class="small ext-inp" id="otherAmtInp" inputmode="decimal" min="0" step="10" value="'+esc(state.otherAmt)+'" placeholder="其他配件金额（元），没有填 0"></div>';
+  if(state.extras.length){
+    h += '<div>' + state.extras.map(function(x,i){
+      return '<span class="ext-chip">'+esc(x.n)+' ¥'+fmt(x.price)+'<button class="x" data-action="delExtra" data-i="'+i+'">×</button></span>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="sum-bar"><div class="l">主机金额 <b>¥'+fmt(devOpt?devOpt.o.price:0)+'</b>' +
+       ' + 对应品类套餐金额 <b>¥'+fmt(pack?pack.price:0)+'</b>' +
+       ' + 其他配件金额 <b>¥'+fmt(psum)+'</b><br>'+(tot>0?'已自动带入下方分期测算':'请选择主机、套餐或填写其他配件金额')+'</div>' +
+       '<div class="r">¥'+fmt(tot)+'</div></div>' +
+       (tot>0 ? '<button class="btn ghost sm" style="margin-top:9px" data-action="toResult">查看分期测算 ↓</button>' : '');
+  return h + '</div>';
+}
+
 /* ===== 渲染 ===== */
 function render(){
   var c = state.cfg, a = Number(state.amount)||0, r = a>0 ? rowFor(a) : null;
@@ -178,14 +314,16 @@ function render(){
        '<div class="d">满减 = 金额 × '+c.discRate+'% − '+c.discFix+' 元，按减免后本金计收手续费</div>' +
        '<div class="rate"><span>3期 '+c.r3+'%/期</span><span>6期 '+c.r6+'%/期</span></div></div>';
 
-  h += '<div class="card"><div class="field"><label>分期金额（元）</label>' +
+  h += renderApple();
+
+  h += '<div class="card"><div class="field"><label>分期金额（元）'+ (state.fromApple?'<span class="src-tag">来自上方选配合计</span>':'') +'</label>' +
        '<input type="number" id="amtInp" inputmode="decimal" min="0" step="100" value="'+esc(state.amount)+'" placeholder="输入金额"></div>' +
        '<div class="chips">' + [1000,2000,3000,5000,8000,10000].map(function(v){
          return '<button class="chip'+(Number(state.amount)===v?' on':'')+'" data-action="amt" data-v="'+v+'">'+v+'</button>';
        }).join('') + '</div></div>';
 
   if(r){
-    h += '<div class="card"><div class="sec-title"><b>测算结果</b>' +
+    h += '<div class="card" id="calcResult"><div class="sec-title"><b>测算结果</b>' +
          '<span class="tag'+(r.official?'':' g')+'">'+(r.official?'官方表原值':'按当前参数测算')+'</span></div>' +
          '<div class="stat-grid">' +
          '<div class="stat"><div class="k">分期金额</div><div class="v">¥'+fmt(r.amount)+'</div></div>' +
@@ -301,7 +439,13 @@ function exportCSV(){
 }
 function copyResult(){
   var r=rowFor(Number(state.amount)||0), c=state.cfg;
-  var txt='建行分期测算（3期 '+c.r3+'%/期，6期 '+c.r6+'%/期）\n'+
+  var d=getDevOpt(), p=getPack(), src='';
+  if(d||p||otherSum()>0){
+    src='选配明细：'+getCat().name+'主机'+(d?' '+d.d.name+' '+d.o.cap+' ¥'+fmt(d.o.price):' 未选')+
+      '；配件套餐'+(p?' '+p.name+' ¥'+fmt(p.price):' 未选')+
+      '；其他配件 ¥'+fmt(otherSum())+'\n';
+  }
+  var txt='建行分期测算（3期 '+c.r3+'%/期，6期 '+c.r6+'%/期）\n'+src+
     '分期金额：¥'+fmt(r.amount)+'，满减：'+fmt(r.disc)+'，分期本金：¥'+fmt(r.base)+'\n'+
     '3期：每期手续费 '+fmt(r.f3p)+' 元，手续费合计 '+fmt(r.f3t)+' 元，每期应还 ¥'+fmt(r.pay3p)+'\n'+
     '6期：每期手续费 '+fmt(r.f6p)+' 元，手续费合计 '+fmt(r.f6t)+' 元，每期应还 ¥'+fmt(r.pay6p)+'\n'+
@@ -315,8 +459,33 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('[data-action]'); if(!el) return;
   var a=el.dataset.action, v=el.dataset.v;
   if(a==='amt'){
-    state.amount=Number(v)||0; save(); render();
+    state.amount=Number(v)||0; state.fromApple=false; save(); render();
     var inp=document.getElementById('amtInp'); if(inp && Number(v)>=10000) toast('已带入 ¥'+v+'，按当前满减规则测算');
+    return;
+  }
+  if(a==='cat'){
+    state.cat=v; state.dev=''; state.pack=''; state.openPack=''; syncFromApple(); return;
+  }
+  if(a==='dev'){
+    state.dev=v; syncFromApple(); return;
+  }
+  if(a==='pack'){
+    state.pack = (state.pack===v) ? '' : v; syncFromApple(); return;
+  }
+  if(a==='togglePack'){
+    state.openPack = (state.openPack===v) ? '' : v; render(); return;
+  }
+  if(a==='addExtra'){
+    var pk=getPack(); if(!pk) return;
+    var it=pk.items[Number(el.dataset.i)]; if(!it) return;
+    state.extras.push({n:it.n, price:it.rec}); syncFromApple(); toast('已加购 '+it.n+' ¥'+fmt(it.rec)); return;
+  }
+  if(a==='delExtra'){
+    state.extras.splice(Number(el.dataset.i),1); syncFromApple(); return;
+  }
+  if(a==='toResult'){
+    var el2=document.getElementById('calcResult');
+    if(el2) el2.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
   if(a==='ov'){ state.oView=v; save(); render(); return; }
@@ -352,9 +521,16 @@ document.addEventListener('input',function(e){
   if(e.target.id==='amtInp'){
     var v=e.target.value, pos=e.target.selectionStart;
     state.amount = v==='' ? '' : Number(v);
-    save(); render();
+    state.fromApple=false; save(); render();
     var ni=document.getElementById('amtInp');
     if(ni){ ni.focus(); try{ni.setSelectionRange(pos,pos);}catch(err){} }
+  }
+  if(e.target.id==='otherAmtInp'){
+    var v2=e.target.value, pos2=e.target.selectionStart;
+    state.otherAmt = v2==='' ? 0 : Number(v2);
+    syncFromApple();
+    var ni2=document.getElementById('otherAmtInp');
+    if(ni2){ ni2.focus(); try{ni2.setSelectionRange(pos2,pos2);}catch(err){} }
   }
 });
 mask.addEventListener('click',function(e){ if(e.target===mask) closeSheet(); });

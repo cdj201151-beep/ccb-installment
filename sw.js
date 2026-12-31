@@ -1,5 +1,5 @@
-const CACHE = 'ccb-installment-v2';
-const ASSETS = ['./', './index.html', './manifest.json', './favicon.ico', './icons/icon-192x192.png', './icons/icon-512x512.png', './icons/apple-touch-icon.png', './apply-qr.jpg'];
+const CACHE = 'ccb-installment-v3';
+const ASSETS = ['./', './index.html', './apple-data.js', './manifest.json', './favicon.ico', './icons/icon-192x192.png', './icons/icon-512x512.png', './icons/apple-touch-icon.png', './apply-qr.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(()=>{})).then(() => self.skipWaiting()));
 });
