@@ -23,7 +23,7 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
   background-attachment:fixed}
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
 .wrap.no-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.wrap.with-tabs{padding-bottom:calc(215px + env(safe-area-inset-bottom))}
+.wrap.with-tabs{padding-bottom:calc(255px + env(safe-area-inset-bottom))}
 .page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
 .page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
 .page-head .slogan{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
@@ -104,41 +104,12 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .del{border:0;background:#FFE9E7;color:#FF3B30;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
-.fab.with-tabs{bottom:calc(150px + env(safe-area-inset-bottom))}
+.fab.with-tabs{bottom:calc(230px + env(safe-area-inset-bottom))}
 .fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
 .fab svg{width:19px;height:19px}
 .fab:active{transform:scale(.97)}
 .qr-box{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);text-align:center}
 .qr-box img{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}
-/* 主页：4 大主机品类 · 磨砂玻璃质感 */
-.cat-intro{padding:2px 2px 15px}
-.cat-intro .big{font-size:26px;font-weight:800;letter-spacing:-.6px;color:#152B42}
-.cat-intro .desc{font-size:12.5px;color:#5C7086;margin-top:4px;font-weight:600}
-.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.cat-card{position:relative;overflow:hidden;border-radius:24px;padding:15px 14px 14px;min-height:166px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;
-  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.36));
-  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid rgba(255,255,255,.88);
-  box-shadow:0 12px 30px rgba(72,112,172,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
-.cat-card:before{content:'';position:absolute;right:-34px;top:-34px;width:136px;height:136px;border-radius:50%;
-  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);opacity:.72;pointer-events:none}
-.cat-card:after{content:'';position:absolute;left:-26px;bottom:-46px;width:110px;height:110px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.85),transparent 72%);opacity:.65;pointer-events:none}
-.cat-card:active{transform:scale(.98)}
-.cat-card .ico{position:relative;z-index:1;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;
-  background:linear-gradient(140deg,var(--c1),var(--c2));
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 8px 18px var(--shadow),inset 0 1px 1px rgba(255,255,255,.6)}
-.cat-card .ico svg{width:25px;height:25px}
-.cat-card .body{position:relative;z-index:1}
-.cat-card .nm{font-size:19px;font-weight:800;margin-top:13px;color:#16283C;letter-spacing:-.3px}
-.cat-card .meta{font-size:11px;color:#5E7186;margin-top:3px;line-height:1.45;font-weight:600}
-.cat-card .from{display:inline-block;margin-top:9px;padding:4px 10px;border-radius:999px;font-size:12px;color:#004A87;font-weight:800;
-  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(70,110,170,.10)}
-.cat-card .go{position:absolute;z-index:1;right:12px;bottom:13px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);color:var(--blue);font-size:17px;font-weight:800;
-  box-shadow:0 3px 10px rgba(70,110,170,.10)}
-.cat-card .bg-num{position:absolute;right:-6px;top:-16px;font-size:82px;font-weight:800;color:#fff;opacity:.32;pointer-events:none}
 /* 步骤条 */
 .stepbar{display:flex;align-items:center;gap:3px;margin:0 0 13px;padding:6px;background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
 .stepbar button{flex:1;border:0;background:transparent;padding:7px 1px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit;white-space:nowrap}
@@ -153,10 +124,22 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .footbar .in .btn{margin:0}
 .footbar .prev{flex:0 0 88px}
 .footbar .next{flex:1}
-.footbar.with-tabs{padding-top:8px}
-/* 底部横向滑动机型 tab */
-.model-strip{margin:0 -12px 9px;padding:0 12px}
-.model-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.footbar.with-tabs{padding-top:7px}
+/* 底部横向滑动：主机类型 + 机型 */
+.type-strip{margin:0 -12px 7px;padding:0 12px}
+.type-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.type-strip .lbl em{font-style:normal;color:var(--blue-ink);font-weight:800}
+.type-strip .scroll{position:relative;display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 0 2px}
+.type-strip .scroll::-webkit-scrollbar{display:none}
+.ctab{flex:none;scroll-snap-align:center;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.78);border-radius:12px;padding:7px 12px;
+  display:flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;color:#24384F;font-size:13px;font-weight:800;
+  box-shadow:0 2px 8px rgba(70,110,170,.08)}
+.ctab .ci{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
+.ctab .ci svg{width:15px;height:15px}
+.ctab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.model-strip{margin:0 -12px 8px;padding:0 12px}
+.model-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
 .model-strip .lbl em{font-style:normal;color:var(--blue-ink);font-weight:800}
 .model-strip .scroll{position:relative;display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 0 2px}
 .model-strip .scroll::-webkit-scrollbar{display:none}
@@ -239,9 +222,9 @@ var OFFICIAL = [
 ];
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
-var STEPS = [ ['cat','选品类'], ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
+var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
 var STATE_DEF = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card',
-  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', fromApple:false, step:'cat' };
+  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', fromApple:false, step:'dev' };
 var state = Object.assign({}, STATE_DEF);
 var ui = { sheet:'' };
 
@@ -265,7 +248,8 @@ function load(){
     if(!state.cfg) state.cfg=Object.assign({},DEF);
     if(!state.history) state.history=[];
     if(!state.extras) state.extras=[];
-    if(!STEPS.some(function(s){return s[0]===state.step;})) state.step='cat';
+    if(state.step==='cat') state.step='dev';
+    if(!STEPS.some(function(s){return s[0]===state.step;})) state.step='dev';
     if(!Array.isArray(APPLE_CATS)) return;
     var cat=getCat(), ids=[];
     cat.devices.forEach(function(d){ d.opts.forEach(function(o){ ids.push(o.id); }); });
@@ -353,34 +337,17 @@ function stepbar(){
     return '<button data-action="goStep" data-v="'+s[0]+'" class="'+(i===idx?'on':(i<idx?'done':''))+'">'+(i+1)+'.'+s[1]+'</button>';
   }).join('') + '</div>';
 }
-var CAT_STYLE = {
-  iphone:'--c1:#4FA3FF;--c2:#6E6BFF;--glow:rgba(92,164,255,.58);--shadow:rgba(70,120,230,.30)',
-  ipad  :'--c1:#8C7BFF;--c2:#C46CEF;--glow:rgba(176,132,255,.56);--shadow:rgba(140,100,220,.28)',
-  watch :'--c1:#FF7A94;--c2:#FF4E6A;--glow:rgba(255,126,164,.56);--shadow:rgba(235,85,125,.28)',
-  mac   :'--c1:#F5B648;--c2:#E07A2E;--glow:rgba(255,192,104,.58);--shadow:rgba(215,135,45,.28)'
+var CT_STYLE = {
+  iphone:'--c1:#4FA3FF;--c2:#6E6BFF',
+  ipad  :'--c1:#8C7BFF;--c2:#C46CEF',
+  watch :'--c1:#FF7A94;--c2:#FF4E6A',
+  mac   :'--c1:#F5B648;--c2:#E07A2E'
 };
-function viewCat(){
-  var h = '<div class="cat-intro"><div class="big">选择主机品类</div><div class="desc">先选品类，再依次选主机、配件套餐、其他配件，最后自动合计并测算分期</div></div>';
-  h += '<div class="cat-grid">' + APPLE_CATS.map(function(c){
-    var min = 999999999;
-    c.devices.forEach(function(d){ d.opts.forEach(function(o){ if(o.price<min) min=o.price; }); });
-    var nOpt = 0; c.devices.forEach(function(d){ nOpt += d.opts.length; });
-    return '<div class="cat-card" data-action="cat" data-v="'+c.id+'" style="'+(CAT_STYLE[c.id]||CAT_STYLE.iphone)+'">' +
-      '<div class="bg-num">'+esc(c.name.slice(0,1))+'</div>' +
-      '<div class="ico">'+(CAT_ICON[c.id]||ICON.iphone)+'</div>' +
-      '<div class="body"><div class="nm">'+esc(c.name)+'</div>' +
-      '<div class="meta">'+c.devices.length+' 款机型 · '+nOpt+' 配置 · '+c.packs.length+' 套餐</div>' +
-      '<div class="from">¥'+fmt(min)+' 起</div></div>' +
-      '<div class="go">›</div></div>';
-  }).join('') + '</div>';
-  h += '<div class="sub" style="text-align:center;margin-top:18px;line-height:1.6;color:#5C7086;font-weight:600">官网价 '+PRICE_DATE+' 核对 · 全部计算在本机完成，数据不上传</div>';
-  return h;
-}
 function viewDev(){
   var cat=getCat(), idx=modelIdx(), cur=cat.devices[idx];
   var min = 999999999;
   cur.opts.forEach(function(o){ if(o.price<min) min=o.price; });
-  var h = '<div class="step-head"><h2>① 选择 '+esc(cat.name)+' 主机</h2><p>底部左右滑动切换机型，再点选容量 / 内存</p></div>';
+  var h = '<div class="step-head"><h2>① 选择主机</h2><p>底部先滑动选主机类型，再滑动选机型，并点选容量 / 内存</p></div>';
   h += '<div class="card"><div class="dev-head"><b>'+esc(cur.name)+'</b><a href="'+cur.url+'" target="_blank" rel="noopener">官网 ↗</a></div>' +
     '<div class="sub" style="margin:-4px 0 10px">官网价 '+PRICE_DATE+' · 起售 ¥'+fmt(min)+'</div>' +
     '<div class="cap-list">' + cur.opts.map(function(o){
@@ -389,12 +356,17 @@ function viewDev(){
     }).join('') + '</div>' +
     '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+cat.devices.length+' · 左右滑动下方机型栏切换</div></div>';
 
-  var tabs = '<div class="model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 机型</span><em>'+(idx+1)+' / '+cat.devices.length+'</em></div>' +
+  var typeTabs = '<div class="type-strip"><div class="lbl"><span>主机类型</span><em>'+APPLE_CATS.length+' 类</em></div>' +
+    '<div class="scroll">' + APPLE_CATS.map(function(c){
+      return '<button class="ctab'+(c.id===state.cat?' on':'')+'" data-action="cat" data-v="'+c.id+'" style="'+(CT_STYLE[c.id]||'')+'">' +
+        '<span class="ci">'+(CAT_ICON[c.id]||ICON.iphone)+'</span>'+esc(c.name)+'</button>';
+    }).join('') + '</div></div>';
+  var modelTabs = '<div class="model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 机型</span><em>'+(idx+1)+' / '+cat.devices.length+'</em></div>' +
     '<div class="scroll">' + cat.devices.map(function(d,i){
       var m=999999999; d.opts.forEach(function(o){ if(o.price<m) m=o.price; });
       return '<button class="mtab'+(i===idx?' on':'')+'" data-action="model" data-v="'+i+'"><b>'+esc(shortModel(d.name))+'</b><span>¥'+fmt(m)+' 起</span></button>';
     }).join('') + '</div></div>';
-  return h + footbar('cat','pack', !!getDevOpt(), '下一步：选套餐', tabs);
+  return h + footbar(null,'pack', !!getDevOpt(), '下一步：选套餐', typeTabs + modelTabs);
 }
 function viewPack(){
   var cat=getCat(), pack=getPack();
@@ -441,7 +413,7 @@ function summaryCard(){
 }
 function footbar(prev,next,enabled,nextText,topHtml){
   return '<div class="footbar'+(topHtml?' with-tabs':'')+'">' + (topHtml||'') + '<div class="in">' +
-    '<button class="btn line prev" data-action="goStep" data-v="'+prev+'">上一步</button>' +
+    (prev?'<button class="btn line prev" data-action="goStep" data-v="'+prev+'">上一步</button>':'') +
     '<button class="btn next" data-action="goStep" data-v="'+next+'"'+(enabled?'':' disabled')+'>'+(nextText||'下一步')+' →</button>' +
     '</div></div>';
 }
@@ -521,20 +493,21 @@ function officialTable(rows){
 /* ===== 渲染 ===== */
 function render(keepScroll){
   var step=state.step, h=head();
-  if(step!=='cat') h+=stepbar();
-  if(step==='cat') h+=viewCat();
-  else if(step==='dev') h+=viewDev();
+  h+=stepbar();
+  if(step==='dev') h+=viewDev();
   else if(step==='pack') h+=viewPack();
   else if(step==='other') h+=viewOther();
   else h+=viewResult();
   var app=document.getElementById('app');
-  app.className='wrap'+((step==='cat'||step==='result')?' no-foot':(step==='dev'?' with-tabs':''));
+  app.className='wrap'+(step==='result'?' no-foot':(step==='dev'?' with-tabs':''));
   app.innerHTML=h;
   var fab=document.getElementById('fab');
-  fab.className='fab'+((step==='cat'||step==='result')?' no-foot':(step==='dev'?' with-tabs':''));
+  fab.className='fab'+(step==='result'?' no-foot':(step==='dev'?' with-tabs':''));
   if(step==='dev'){
     var strip=document.querySelector('.model-strip .scroll'), sel=document.querySelector('.model-strip .mtab.on');
     if(strip && sel) strip.scrollLeft=Math.max(0, sel.offsetLeft-(strip.clientWidth-sel.clientWidth)/2);
+    var ts=document.querySelector('.type-strip .scroll'), tc=document.querySelector('.type-strip .ctab.on');
+    if(ts && tc) ts.scrollLeft=Math.max(0, tc.offsetLeft-(ts.clientWidth-tc.clientWidth)/2);
   }
   if(!keepScroll) window.scrollTo(0,0);
 }
@@ -616,10 +589,9 @@ document.addEventListener('click',function(e){
   var a=el.dataset.action, v=el.dataset.v;
   if(a==='cat'){
     if(state.cat!==v){ state.cat=v; state.devModel=0; state.dev=''; state.pack=''; state.openPack=''; state.extras=[]; state.otherAmt=0; }
-    state.step='dev';
     var cc=getCat();
-    if(!state.dev && cc.devices[state.devModel]) state.dev=cc.devices[state.devModel].opts[0].id;
-    syncFromApple(); return;
+    if(!state.dev && cc.devices[0]) state.dev=cc.devices[0].opts[0].id;
+    state.step='dev'; syncFromApple(); return;
   }
   if(a==='model'){
     var mi=Number(v), c=getCat();
@@ -653,7 +625,7 @@ document.addEventListener('click',function(e){
     if(v==='pack' && !getDevOpt()){ toast('请先选择一个主机配置'); return; }
     state.step=v; save(); render(); return;
   }
-  if(a==='restart'){ state.step='cat'; save(); render(); return; }
+  if(a==='restart'){ state.step='dev'; save(); render(); return; }
   if(a==='amt'){
     state.amount=Number(v)||0; state.fromApple=false; save(); render();
     return;
@@ -705,7 +677,9 @@ document.addEventListener('input',function(e){
 });
 mask.addEventListener('click',function(e){ if(e.target===mask) closeSheet(); });
 
-load(); render();
+load();
+if(!state.dev){ var _c=getCat(); if(_c.devices[0]) state.dev=_c.devices[0].opts[0].id; }
+render();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
