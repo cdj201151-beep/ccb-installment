@@ -24,6 +24,7 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
 .wrap.no-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .wrap.with-tabs{padding-bottom:calc(255px + env(safe-area-inset-bottom))}
+.wrap.with-ptab{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 .page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
 .page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
 .page-head .slogan{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
@@ -105,6 +106,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
 .fab.with-tabs{bottom:calc(230px + env(safe-area-inset-bottom))}
+.fab.with-ptab{bottom:calc(168px + env(safe-area-inset-bottom))}
 .fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
 .fab svg{width:19px;height:19px}
 .fab:active{transform:scale(.97)}
@@ -148,6 +150,17 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .mtab span{display:block;font-size:11px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
 .mtab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
 .mtab.on span{color:rgba(255,255,255,.88)}
+/* 底部横向滑动：套餐 tab */
+.pack-strip .scroll{gap:8px}
+.ptab{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:13px;padding:9px 12px;min-width:112px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06);position:relative}
+.ptab b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap}
+.ptab span{display:block;font-size:11px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.ptab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.ptab.on span{color:rgba(255,255,255,.88)}
+.ptab .ck{position:absolute;top:5px;right:7px;font-size:10px;font-weight:800;font-style:normal;color:#0F9D72}
+.ptab.on .ck{color:#8BF0C4}
+.ptab.none{min-width:74px;text-align:center}
+.ptab.none b{margin-top:2px}
 /* 主机型号与容量 */
 .dev-card{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:9px;background:#fff}
 .dev-card:last-child{margin-bottom:0}
@@ -224,7 +237,7 @@ var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
 var STATE_DEF = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card',
-  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', fromApple:false, step:'dev' };
+  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', viewPack:'', fromApple:false, step:'dev' };
 var state = Object.assign({}, STATE_DEF);
 var ui = { sheet:'' };
 
@@ -262,6 +275,7 @@ function load(){
     }
     var pids=cat.packs.map(function(x){return x.id;});
     if(state.pack && pids.indexOf(state.pack)<0) state.pack='';
+    if(!state.viewPack || pids.indexOf(state.viewPack)<0) state.viewPack=state.pack || (cat.packs[0]?cat.packs[0].id:'');
   }catch(e){}
 }
 function getCat(){ for(var i=0;i<APPLE_CATS.length;i++) if(APPLE_CATS[i].id===state.cat) return APPLE_CATS[i]; return APPLE_CATS[0]; }
@@ -368,27 +382,43 @@ function viewDev(){
     }).join('') + '</div></div>';
   return h + footbar(null,'pack', !!getDevOpt(), '下一步：选套餐', typeTabs + modelTabs);
 }
+function shortPack(name){
+  var a=String(name||'').split(' · ');
+  return a[0].replace(/^(Apple Watch|iPhone|iPad|Mac)\s*/,'');
+}
 function viewPack(){
   var cat=getCat(), pack=getPack();
-  var h = '<div class="step-head"><h2>② 选择 '+esc(cat.name)+' 配件套餐</h2><p>选一个套餐，或跳过直接下一步</p></div>';
-  h += '<div class="card">' + cat.packs.map(function(pk){
-    var on = state.pack===pk.id, open = state.openPack===pk.id;
-    var s = '<div class="acard'+(on?' sel':'')+'"><div class="apack-h"><div><b>'+esc(pk.name)+'</b>' +
-      '<div class="apack-meta">零售总价 ¥'+fmt(pk.total)+' · <em>立省 ¥'+fmt(pk.total-pk.price)+'</em> · '+esc(pk.note)+'</div></div>' +
-      '<div class="amt"><b>¥'+fmt(pk.price)+'</b><span>套餐价</span></div></div>' +
-      '<div class="apack-names">'+pk.items.map(function(it){return esc(it.n);}).join(' · ')+'</div>' +
-      '<div class="apack-btns"><button class="mini" data-action="togglePack" data-v="'+pk.id+'">'+(open?'收起明细':'查看明细')+'</button>' +
-      '<button class="pick-btn'+(on?' on':'')+'" data-action="pack" data-v="'+pk.id+'">'+(on?'✓ 已选此套餐':'选此套餐')+'</button></div>';
-    if(open){
-      s += '<div style="margin-top:8px">' + pk.items.map(function(it,idx){
+  var pid = state.viewPack || (state.pack || (cat.packs[0]?cat.packs[0].id:''));
+  var cur=null, idx=-1;
+  cat.packs.forEach(function(p,i){ if(p.id===pid){cur=p; idx=i;} });
+  if(!cur && cat.packs.length){ cur=cat.packs[0]; idx=0; }
+
+  var h = '<div class="step-head"><h2>② 选择 '+esc(cat.name)+' 配件套餐</h2><p>底部左右滑动切换套餐，点「选此套餐」确认；也可不选</p></div>';
+  h += '<div class="card">';
+  if(cur){
+    var on = state.pack===cur.id;
+    h += '<div class="acard'+(on?' sel':'')+'" style="margin-bottom:0"><div class="apack-h"><div><b>'+esc(cur.name)+'</b>' +
+      '<div class="apack-meta">零售总价 ¥'+fmt(cur.total)+' · <em>立省 ¥'+fmt(cur.total-cur.price)+'</em> · '+esc(cur.note)+'</div></div>' +
+      '<div class="amt"><b>¥'+fmt(cur.price)+'</b><span>套餐价</span></div></div>' +
+      '<div class="apack-names">'+cur.items.map(function(it){return esc(it.n);}).join(' · ')+'</div>' +
+      '<div style="margin-top:9px">' + cur.items.map(function(it,i){
         return '<div class="aitem"><span class="an">'+esc(it.n)+'</span><span class="ap">零售 ¥'+fmt(it.retail)+'</span>' +
-          '<span class="ar">录单 ¥'+fmt(it.rec)+'</span><button class="add" data-action="addExtra" data-v="'+pk.id+'" data-i="'+idx+'">+加购</button></div>';
-      }).join('') + '</div>';
-    }
-    return s + '</div>';
-  }).join('');
-  h += '<div class="skip-line"><button data-action="noPack">'+(pack?'取消已选套餐':'不选套餐，下一步')+'</button></div></div>';
-  return h + footbar('dev','other',true,'下一步：其他配件');
+          '<span class="ar">录单 ¥'+fmt(it.rec)+'</span><button class="add" data-action="addExtra" data-v="'+cur.id+'" data-i="'+i+'">+加购</button></div>';
+      }).join('') + '</div>' +
+      '<div class="apack-btns"><button class="pick-btn'+(on?' on':'')+'" data-action="pack" data-v="'+cur.id+'">'+(on?'✓ 已选此套餐':'选此套餐')+'</button></div></div>';
+    h += '<div class="skip-line"><button data-action="noPack">'+(pack?'取消已选套餐':'不选套餐，下一步')+'</button></div>';
+  }else{
+    h += '<div class="sub" style="text-align:center;padding:16px 0">该品类暂无套餐，直接下一步即可</div>';
+  }
+  h += '</div>';
+
+  var tabs = '<div class="pack-strip model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 套餐</span><em>'+(idx+1)+' / '+cat.packs.length+'</em></div>' +
+    '<div class="scroll">' + cat.packs.map(function(p){
+      var a=String(p.name||'').split(' · ');
+      return '<button class="ptab'+(p.id===pid?' on':'')+'" data-action="packTab" data-v="'+p.id+'"><b>'+esc(shortPack(p.name))+'</b>' +
+        '<span>¥'+fmt(p.price)+(a[1]?' · '+esc(a[1]):'')+'</span>'+(state.pack===p.id?'<i class="ck">✓</i>':'')+'</button>';
+    }).join('') + '<button class="ptab none'+(cur?'':' on')+'" data-action="noPackTab"><b>不选</b></button></div></div>';
+  return h + footbar('dev','other',true,'下一步：其他配件', tabs);
 }
 function viewOther(){
   var h = '<div class="step-head"><h2>③ 其他配件金额</h2><p>可手动填写，或在套餐明细里点「+加购」；没有就填 0</p></div>';
@@ -499,15 +529,20 @@ function render(keepScroll){
   else if(step==='other') h+=viewOther();
   else h+=viewResult();
   var app=document.getElementById('app');
-  app.className='wrap'+(step==='result'?' no-foot':(step==='dev'?' with-tabs':''));
+  var cl=step==='result'?' no-foot':(step==='dev'?' with-tabs':(step==='pack'?' with-ptab':''));
+  app.className='wrap'+cl;
   app.innerHTML=h;
   var fab=document.getElementById('fab');
-  fab.className='fab'+(step==='result'?' no-foot':(step==='dev'?' with-tabs':''));
+  fab.className='fab'+cl;
   if(step==='dev'){
     var strip=document.querySelector('.model-strip .scroll'), sel=document.querySelector('.model-strip .mtab.on');
     if(strip && sel) strip.scrollLeft=Math.max(0, sel.offsetLeft-(strip.clientWidth-sel.clientWidth)/2);
     var ts=document.querySelector('.type-strip .scroll'), tc=document.querySelector('.type-strip .ctab.on');
     if(ts && tc) ts.scrollLeft=Math.max(0, tc.offsetLeft-(ts.clientWidth-tc.clientWidth)/2);
+  }
+  if(step==='pack'){
+    var ps=document.querySelector('.pack-strip .scroll'), pt=document.querySelector('.pack-strip .ptab.on');
+    if(ps && pt) ps.scrollLeft=Math.max(0, pt.offsetLeft-(ps.clientWidth-pt.clientWidth)/2);
   }
   if(!keepScroll) window.scrollTo(0,0);
 }
@@ -588,7 +623,7 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('[data-action]'); if(!el) return;
   var a=el.dataset.action, v=el.dataset.v;
   if(a==='cat'){
-    if(state.cat!==v){ state.cat=v; state.devModel=0; state.dev=''; state.pack=''; state.openPack=''; state.extras=[]; state.otherAmt=0; }
+    if(state.cat!==v){ state.cat=v; state.devModel=0; state.dev=''; state.pack=''; state.openPack=''; state.viewPack=''; state.extras=[]; state.otherAmt=0; }
     var cc=getCat();
     if(!state.dev && cc.devices[0]) state.dev=cc.devices[0].opts[0].id;
     state.step='dev'; syncFromApple(); return;
@@ -607,8 +642,14 @@ document.addEventListener('click',function(e){
   if(a==='dev'){
     state.dev=v; syncFromApple(); return;
   }
+  if(a==='packTab'){
+    state.viewPack=v; state.pack=v; syncFromApple(); return;
+  }
+  if(a==='noPackTab'){
+    state.pack=''; syncFromApple(); return;
+  }
   if(a==='pack'){
-    state.pack = (state.pack===v) ? '' : v; syncFromApple(); return;
+    state.pack = (state.pack===v) ? '' : v; state.viewPack=v; syncFromApple(); return;
   }
   if(a==='noPack'){ state.pack=''; state.step='other'; syncFromApple(); return; }
   if(a==='togglePack'){ state.openPack = (state.openPack===v) ? '' : v; render(); return; }
@@ -623,6 +664,7 @@ document.addEventListener('click',function(e){
   if(a==='goStep'){
     if(v==='result' && !getDevOpt() && !getPack() && otherSum()<=0){ toast('请至少先选一个主机'); return; }
     if(v==='pack' && !getDevOpt()){ toast('请先选择一个主机配置'); return; }
+    if(v==='pack' && state.pack) state.viewPack=state.pack;
     state.step=v; save(); render(); return;
   }
   if(a==='restart'){ state.step='dev'; save(); render(); return; }
