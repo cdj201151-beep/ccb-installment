@@ -2,7 +2,7 @@
    1) packs   ：源自「新套餐26新品12.11更新xlsx(1).xlsx」工作表「12.10更新版」
                 total=零售总价，price=套餐价/活动价，items[].retail=零售价，items[].rec=录单价
    2) devices ：Apple 官网在售机型 + 教育优惠查询全量容量/内存档位（2026-12-31 核对）
-                opts[].cap=容量/表壳，mem=运行/统一内存，price=官网价，edu=教育优惠额，after=优惠后价，sub=国补价，eduSub=教育优惠+国补价
+                opts[].cap=容量/表壳，mem=运行/统一内存，price=官网价，edu=教育优惠额，after=教育优惠价
 */
 var PRICE_DATE = '2026-12-31';
 var APPLE_SITE = 'https://www.apple.com.cn/shop';
@@ -137,33 +137,6 @@ var APPLE_CATS = [
       }
     ],
     packs: [
-      {
-        id: 'ip1', name: 'iPhone 套餐一 · 四件套', total: 796, price: 596, note: '单品上手动修改',
-        items: [
-          { n: '贝尔金45W充电器', retail: 199, rec: 149 },
-          { n: '全品牌保护壳', retail: 199, rec: 149 },
-          { n: '全品牌屏幕膜', retail: 199, rec: 149 },
-          { n: '全品牌镜头膜', retail: 199, rec: 149 }
-        ]
-      },
-      {
-        id: 'ip2', name: 'iPhone 套餐二 · 折叠屏四件套', total: 896, price: 696, note: '单品上手动修改',
-        items: [
-          { n: '贝尔金45W充电器', retail: 199, rec: 149 },
-          { n: '全品牌保护壳', retail: 299, rec: 249 },
-          { n: '全品牌屏幕膜（外屏）', retail: 199, rec: 149 },
-          { n: '全品牌屏幕膜（内屏）', retail: 199, rec: 149 }
-        ]
-      },
-      {
-        id: 'ip3', name: 'iPhone 套餐三 · 移动电源四件套', total: 996, price: 746, note: '单品上手动修改',
-        items: [
-          { n: '全品牌移动电源', retail: 399, rec: 299 },
-          { n: '贝尔金45W充电器', retail: 199, rec: 149 },
-          { n: '全品牌保护壳', retail: 199, rec: 149 },
-          { n: '全品牌屏幕膜', retail: 199, rec: 149 }
-        ]
-      }
     ]
   },
   {
@@ -371,9 +344,7 @@ var APPLE_CATS = [
             "cap": "128GB 无线",
             "price": 5999,
             "edu": 400,
-            "after": 5599,
-            "sub": 5499,
-            "eduSub": 5099
+            "after": 5599
           },
           {
             "cap": "256GB 无线",
@@ -493,25 +464,19 @@ var APPLE_CATS = [
             "cap": "128GB 无线",
             "price": 3799,
             "edu": 200,
-            "after": 3599,
-            "sub": 3299,
-            "eduSub": 3099
+            "after": 3599
           },
           {
             "cap": "256GB 无线",
             "price": 4299,
             "edu": 200,
-            "after": 4099,
-            "sub": 3799,
-            "eduSub": 3599
+            "after": 4099
           },
           {
             "cap": "512GB 无线",
             "price": 5999,
             "edu": 200,
-            "after": 5799,
-            "sub": 5499,
-            "eduSub": 5299
+            "after": 5799
           }
         ]
       },
@@ -523,17 +488,13 @@ var APPLE_CATS = [
             "cap": "128GB 蜂窝",
             "price": 5099,
             "edu": 200,
-            "after": 4899,
-            "sub": 4599,
-            "eduSub": 4399
+            "after": 4899
           },
           {
             "cap": "256GB 蜂窝",
             "price": 5599,
             "edu": 200,
-            "after": 5399,
-            "sub": 5099,
-            "eduSub": 4899
+            "after": 5399
           },
           {
             "cap": "512GB 蜂窝",
@@ -551,9 +512,7 @@ var APPLE_CATS = [
             "cap": "128GB 无线",
             "price": 5499,
             "edu": 400,
-            "after": 5099,
-            "sub": 4999,
-            "eduSub": 4599
+            "after": 5099
           },
           {
             "cap": "256GB 无线",
@@ -625,17 +584,13 @@ var APPLE_CATS = [
             "cap": "128GB 无线",
             "price": 4799,
             "edu": 400,
-            "after": 4399,
-            "sub": 4299,
-            "eduSub": 3899
+            "after": 4399
           },
           {
             "cap": "256GB 无线",
             "price": 5299,
             "edu": 400,
-            "after": 4899,
-            "sub": 4799,
-            "eduSub": 4399
+            "after": 4899
           },
           {
             "cap": "512GB 无线",
@@ -671,21 +626,6 @@ var APPLE_CATS = [
       }
     ],
     packs: [
-      {
-        id: 'pd1', name: 'iPad 套餐一 · 两件套', total: 398, price: 298, note: '备注：全系列',
-        items: [
-          { n: '全品牌保护壳', retail: 199, rec: 149 },
-          { n: '全品牌屏幕膜', retail: 199, rec: 149 }
-        ]
-      },
-      {
-        id: 'pd2', name: 'iPad 套餐二 · 三件套', total: 697, price: 497, note: '备注：全系列',
-        items: [
-          { n: '全品牌保护壳', retail: 199, rec: 149 },
-          { n: '全品牌屏幕膜', retail: 199, rec: 149 },
-          { n: '全品牌触控笔', retail: 299, rec: 199 }
-        ]
-      }
     ]
   },
   {
@@ -701,17 +641,13 @@ var APPLE_CATS = [
             "cap": "42毫米 运动型",
             "price": 2999,
             "edu": 300,
-            "after": 2699,
-            "sub": 2549.15,
-            "eduSub": 2294.15
+            "after": 2699
           },
           {
             "cap": "42毫米 米兰尼斯",
             "price": 3399,
             "edu": 300,
-            "after": 3099,
-            "sub": 2899,
-            "eduSub": 2634.15
+            "after": 3099
           }
         ]
       },
@@ -723,17 +659,13 @@ var APPLE_CATS = [
             "cap": "46毫米 运动型",
             "price": 3399,
             "edu": 300,
-            "after": 3099,
-            "sub": 2899,
-            "eduSub": 2634.15
+            "after": 3099
           },
           {
             "cap": "46毫米 米兰尼斯",
             "price": 3799,
             "edu": 300,
-            "after": 3499,
-            "sub": 3299,
-            "eduSub": 2999
+            "after": 3499
           }
         ]
       },
@@ -745,33 +677,25 @@ var APPLE_CATS = [
             "cap": "42毫米 运动型",
             "price": 3799,
             "edu": 400,
-            "after": 3399,
-            "sub": 3299,
-            "eduSub": 2899
+            "after": 3399
           },
           {
             "cap": "42毫米 米兰尼斯",
             "price": 4199,
             "edu": 400,
-            "after": 3799,
-            "sub": 3699,
-            "eduSub": 3299
+            "after": 3799
           },
           {
             "cap": "46毫米 运动型",
             "price": 4199,
             "edu": 400,
-            "after": 3799,
-            "sub": 3699,
-            "eduSub": 3299
+            "after": 3799
           },
           {
             "cap": "46毫米 米兰尼斯",
             "price": 4599,
             "edu": 400,
-            "after": 4199,
-            "sub": 4099,
-            "eduSub": 3699
+            "after": 4199
           }
         ]
       },
@@ -783,9 +707,7 @@ var APPLE_CATS = [
             "cap": "42毫米 运动型",
             "price": 5799,
             "edu": 600,
-            "after": 5199,
-            "sub": 5299,
-            "eduSub": 4699
+            "after": 5199
           },
           {
             "cap": "42毫米 米兰尼斯",
@@ -863,17 +785,13 @@ var APPLE_CATS = [
             "cap": "40毫米 运动型",
             "price": 1999,
             "edu": 200,
-            "after": 1799,
-            "sub": 1699.15,
-            "eduSub": 1529.15
+            "after": 1799
           },
           {
             "cap": "44毫米 运动型",
             "price": 2199,
             "edu": 200,
-            "after": 1999,
-            "sub": 1869.15,
-            "eduSub": 1699.15
+            "after": 1999
           }
         ]
       },
@@ -885,29 +803,18 @@ var APPLE_CATS = [
             "cap": "40毫米 运动型",
             "price": 2399,
             "edu": 200,
-            "after": 2199,
-            "sub": 2039.15,
-            "eduSub": 1869.15
+            "after": 2199
           },
           {
             "cap": "44毫米 运动型",
             "price": 2599,
             "edu": 200,
-            "after": 2399,
-            "sub": 2209.15,
-            "eduSub": 2039.15
+            "after": 2399
           }
         ]
       }
     ],
     packs: [
-      {
-        id: 'wt1', name: 'Apple Watch 套餐一 · 两件套', total: 298, price: 198, note: '备注：全系列',
-        items: [
-          { n: '全品牌表带', retail: 149, rec: 99 },
-          { n: '全品牌屏幕膜', retail: 149, rec: 99 }
-        ]
-      }
     ]
   },
   {
@@ -924,18 +831,14 @@ var APPLE_CATS = [
             "price": 5499,
             "mem": "8GB",
             "edu": 400,
-            "after": 5099,
-            "sub": 4674.15,
-            "eduSub": 4334.15
+            "after": 5099
           },
           {
             "cap": "8GB · 512GB",
             "price": 6299,
             "mem": "8GB",
             "edu": 400,
-            "after": 5899,
-            "sub": 5354.15,
-            "eduSub": 5014.15
+            "after": 5899
           }
         ]
       },
@@ -948,27 +851,21 @@ var APPLE_CATS = [
             "price": 9999,
             "mem": "16GB",
             "edu": 750,
-            "after": 9249,
-            "sub": 8499.15,
-            "eduSub": 7861.65
+            "after": 9249
           },
           {
             "cap": "16GB · 1TB",
             "price": 12249,
             "mem": "16GB",
             "edu": 750,
-            "after": 11499,
-            "sub": 10749,
-            "eduSub": 9999
+            "after": 11499
           },
           {
             "cap": "24GB · 1TB",
             "price": 13749,
             "mem": "24GB",
             "edu": 750,
-            "after": 12999,
-            "sub": 12249,
-            "eduSub": 11499
+            "after": 12999
           }
         ]
       },
@@ -981,27 +878,21 @@ var APPLE_CATS = [
             "price": 11999,
             "mem": "16GB",
             "edu": 750,
-            "after": 11249,
-            "sub": 10499,
-            "eduSub": 9749
+            "after": 11249
           },
           {
             "cap": "16GB · 1TB",
             "price": 14249,
             "mem": "16GB",
             "edu": 750,
-            "after": 13499,
-            "sub": 12749,
-            "eduSub": 11999
+            "after": 13499
           },
           {
             "cap": "24GB · 1TB",
             "price": 15749,
             "mem": "24GB",
             "edu": 750,
-            "after": 14999,
-            "sub": 14249,
-            "eduSub": 13499
+            "after": 14999
           }
         ]
       },
@@ -1014,81 +905,63 @@ var APPLE_CATS = [
             "price": 15999,
             "mem": "16GB",
             "edu": 800,
-            "after": 15199,
-            "sub": 14499,
-            "eduSub": 13699
+            "after": 15199
           },
           {
             "cap": "24GB · 1TB",
             "price": 17499,
             "mem": "24GB",
             "edu": 800,
-            "after": 16699,
-            "sub": 15999,
-            "eduSub": 15199
+            "after": 16699
           },
           {
             "cap": "32GB · 1TB",
             "price": 18999,
             "mem": "32GB",
             "edu": 800,
-            "after": 18199,
-            "sub": 17499,
-            "eduSub": 16699
+            "after": 18199
           },
           {
             "cap": "16GB · 2TB",
             "price": 19749,
             "mem": "16GB",
             "edu": 800,
-            "after": 18949,
-            "sub": 18249,
-            "eduSub": 17449
+            "after": 18949
           },
           {
             "cap": "16GB · 4TB",
             "price": 27249,
             "mem": "16GB",
             "edu": 800,
-            "after": 26449,
-            "sub": 25749,
-            "eduSub": 24949
+            "after": 26449
           },
           {
             "cap": "24GB · 2TB",
             "price": 21249,
             "mem": "24GB",
             "edu": 800,
-            "after": 20449,
-            "sub": 19749,
-            "eduSub": 18949
+            "after": 20449
           },
           {
             "cap": "24GB · 4TB",
             "price": 28749,
             "mem": "24GB",
             "edu": 800,
-            "after": 27949,
-            "sub": 27249,
-            "eduSub": 26449
+            "after": 27949
           },
           {
             "cap": "32GB · 2TB",
             "price": 22749,
             "mem": "32GB",
             "edu": 800,
-            "after": 21949,
-            "sub": 21249,
-            "eduSub": 20449
+            "after": 21949
           },
           {
             "cap": "32GB · 4TB",
             "price": 30249,
             "mem": "32GB",
             "edu": 800,
-            "after": 29449,
-            "sub": 28749,
-            "eduSub": 27949
+            "after": 29449
           }
         ]
       },
@@ -1101,27 +974,21 @@ var APPLE_CATS = [
             "price": 15999,
             "mem": "16GB",
             "edu": 800,
-            "after": 15199,
-            "sub": 14499,
-            "eduSub": 13699
+            "after": 15199
           },
           {
             "cap": "24GB · 1TB",
             "price": 17499,
             "mem": "24GB",
             "edu": 800,
-            "after": 16699,
-            "sub": 15999,
-            "eduSub": 15199
+            "after": 16699
           },
           {
             "cap": "32GB · 1TB",
             "price": 18999,
             "mem": "32GB",
             "edu": 800,
-            "after": 18199,
-            "sub": 17499,
-            "eduSub": 16699
+            "after": 18199
           }
         ]
       },
@@ -1134,27 +1001,21 @@ var APPLE_CATS = [
             "price": 19999,
             "mem": "24GB",
             "edu": 1200,
-            "after": 18799,
-            "sub": 18499,
-            "eduSub": 17299
+            "after": 18799
           },
           {
             "cap": "24GB · 2TB",
             "price": 23749,
             "mem": "24GB",
             "edu": 1575,
-            "after": 22174,
-            "sub": 22249,
-            "eduSub": 20674
+            "after": 22174
           },
           {
             "cap": "36GB · 2TB",
             "price": 33999,
             "mem": "36GB",
             "edu": 2500,
-            "after": 31499,
-            "sub": 32499,
-            "eduSub": 29999
+            "after": 31499
           }
         ]
       },
@@ -1167,36 +1028,28 @@ var APPLE_CATS = [
             "price": 24999,
             "mem": "24GB",
             "edu": 1600,
-            "after": 23399,
-            "sub": 23499,
-            "eduSub": 21899
+            "after": 23399
           },
           {
             "cap": "48GB · 1TB",
             "price": 29499,
             "mem": "48GB",
             "edu": 1600,
-            "after": 27899,
-            "sub": 27999,
-            "eduSub": 26399
+            "after": 27899
           },
           {
             "cap": "36GB · 2TB",
             "price": 35999,
             "mem": "36GB",
             "edu": 2500,
-            "after": 33499,
-            "sub": 34499,
-            "eduSub": 31999
+            "after": 33499
           },
           {
             "cap": "48GB · 2TB",
             "price": 40999,
             "mem": "48GB",
             "edu": 2500,
-            "after": 38499,
-            "sub": 39499,
-            "eduSub": 36999
+            "after": 38499
           }
         ]
       },
@@ -1209,36 +1062,28 @@ var APPLE_CATS = [
             "price": 22999,
             "mem": "24GB",
             "edu": 1200,
-            "after": 21799,
-            "sub": 21499,
-            "eduSub": 20299
+            "after": 21799
           },
           {
             "cap": "48GB · 1TB",
             "price": 29499,
             "mem": "48GB",
             "edu": 1200,
-            "after": 28299,
-            "sub": 27999,
-            "eduSub": 26799
+            "after": 28299
           },
           {
             "cap": "36GB · 2TB",
             "price": 36999,
             "mem": "36GB",
             "edu": 2500,
-            "after": 34499,
-            "sub": 35499,
-            "eduSub": 32999
+            "after": 34499
           },
           {
             "cap": "48GB · 2TB",
             "price": 43999,
             "mem": "48GB",
             "edu": 2500,
-            "after": 41499,
-            "sub": 42499,
-            "eduSub": 39999
+            "after": 41499
           }
         ]
       },
@@ -1251,81 +1096,63 @@ var APPLE_CATS = [
             "price": 12499,
             "mem": "16GB",
             "edu": 400,
-            "after": 12099,
-            "sub": 10999,
-            "eduSub": 10599
+            "after": 12099
           },
           {
             "cap": "16GB · 512GB",
             "price": 15499,
             "mem": "16GB",
             "edu": 800,
-            "after": 14699,
-            "sub": 13999,
-            "eduSub": 13199
+            "after": 14699
           },
           {
             "cap": "24GB · 512GB",
             "price": 16999,
             "mem": "24GB",
             "edu": 800,
-            "after": 16199,
-            "sub": 15499,
-            "eduSub": 14699
+            "after": 16199
           },
           {
             "cap": "24GB · 256GB",
             "price": 15499,
             "mem": "24GB",
             "edu": 800,
-            "after": 14699,
-            "sub": 13999,
-            "eduSub": 13199
+            "after": 14699
           },
           {
             "cap": "32GB · 256GB",
             "price": 16999,
             "mem": "32GB",
             "edu": 950,
-            "after": 16049,
-            "sub": 15499,
-            "eduSub": 14549
+            "after": 16049
           },
           {
             "cap": "32GB · 512GB",
             "price": 18499,
             "mem": "32GB",
             "edu": 950,
-            "after": 17549,
-            "sub": 16999,
-            "eduSub": 16049
+            "after": 17549
           },
           {
             "cap": "16GB · 1TB",
             "price": 17749,
             "mem": "16GB",
             "edu": 1025,
-            "after": 16724,
-            "sub": 16249,
-            "eduSub": 15224
+            "after": 16724
           },
           {
             "cap": "24GB · 1TB",
             "price": 19249,
             "mem": "24GB",
             "edu": 1025,
-            "after": 18224,
-            "sub": 17749,
-            "eduSub": 16724
+            "after": 18224
           },
           {
             "cap": "32GB · 1TB",
             "price": 20749,
             "mem": "32GB",
             "edu": 1175,
-            "after": 19574,
-            "sub": 19249,
-            "eduSub": 18074
+            "after": 19574
           }
         ]
       },
@@ -1338,45 +1165,35 @@ var APPLE_CATS = [
             "price": 6999,
             "mem": "16GB",
             "edu": 800,
-            "after": 6199,
-            "sub": 5949.15,
-            "eduSub": 5269.15
+            "after": 6199
           },
           {
             "cap": "16GB · 512GB",
             "price": 8499,
             "mem": "16GB",
             "edu": 800,
-            "after": 7699,
-            "sub": 7224.15,
-            "eduSub": 6544.15
+            "after": 7699
           },
           {
             "cap": "24GB · 512GB",
             "price": 9999,
             "mem": "24GB",
             "edu": 800,
-            "after": 9199,
-            "sub": 8499.15,
-            "eduSub": 7819.15
+            "after": 9199
           },
           {
             "cap": "32GB · 1TB",
             "price": 13749,
             "mem": "32GB",
             "edu": 1175,
-            "after": 12574,
-            "sub": 12249,
-            "eduSub": 11074
+            "after": 12574
           },
           {
             "cap": "64GB · 1TB",
             "price": 24249,
             "mem": "64GB",
             "edu": 1925,
-            "after": 22324,
-            "sub": 22749,
-            "eduSub": 20824
+            "after": 22324
           }
         ]
       },
@@ -1389,50 +1206,26 @@ var APPLE_CATS = [
             "price": 19999,
             "mem": "16GB",
             "edu": 1600,
-            "after": 18399,
-            "sub": 18499,
-            "eduSub": 16899
+            "after": 18399
           },
           {
             "cap": "96GB · 1TB",
             "price": 46999,
             "mem": "96GB",
             "edu": 3400,
-            "after": 43599,
-            "sub": 45499,
-            "eduSub": 42099
+            "after": 43599
           },
           {
             "cap": "36GB · 512GB",
             "price": 19999,
             "mem": "36GB",
             "edu": 1600,
-            "after": 18399,
-            "sub": 18499,
-            "eduSub": 16899
+            "after": 18399
           }
         ]
       }
     ],
     packs: [
-      {
-        id: 'mc1', name: 'Mac 套餐一 · 三件套', total: 747, price: 497, note: '备注：全系列',
-        items: [
-          { n: '全品牌电脑包', retail: 299, rec: 199 },
-          { n: '全品牌5合1屏幕膜', retail: 299, rec: 199 },
-          { n: '全品牌键盘膜', retail: 149, rec: 99 }
-        ]
-      },
-      {
-        id: 'mc2', name: 'Mac 套餐二 · 五件套', total: 1195, price: 795, note: '备注：全系列',
-        items: [
-          { n: '全品牌电脑包', retail: 299, rec: 199 },
-          { n: '全品牌拓展坞', retail: 299, rec: 199 },
-          { n: '全品牌鼠标', retail: 149, rec: 99 },
-          { n: '全品牌5合1屏幕膜', retail: 299, rec: 199 },
-          { n: '全品牌键盘膜', retail: 149, rec: 99 }
-        ]
-      }
     ]
   }
 ];
