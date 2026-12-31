@@ -38,6 +38,7 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .btn:disabled{background:#B9C6D4;color:#fff;opacity:1;cursor:not-allowed}
 .btn.ghost{background:var(--blue-soft);color:var(--blue-ink)}
 .btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.calc{background:rgba(255,255,255,.88);color:#004A87;border:1px solid #B8D8FA;box-shadow:0 2px 8px rgba(0,102,179,.08)}
 .btn.sm{padding:8px 11px;font-size:13px;border-radius:10px}
 .btn svg{width:16px;height:16px}
 .row{display:flex;gap:8px}
@@ -106,7 +107,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
 .fab.with-tabs{bottom:calc(230px + env(safe-area-inset-bottom))}
-.fab.with-ptab{bottom:calc(168px + env(safe-area-inset-bottom))}
+.fab.with-ptab{bottom:calc(222px + env(safe-area-inset-bottom))}
 .fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
 .fab svg{width:19px;height:19px}
 .fab:active{transform:scale(.97)}
@@ -393,7 +394,7 @@ function viewPack(){
   cat.packs.forEach(function(p,i){ if(p.id===pid){cur=p; idx=i;} });
   if(!cur && cat.packs.length){ cur=cat.packs[0]; idx=0; }
 
-  var h = '<div class="step-head"><h2>② 选择 '+esc(cat.name)+' 配件套餐</h2><p>底部左右滑动切换套餐，点「选此套餐」确认；也可不选</p></div>';
+  var h = '<div class="step-head"><h2>② 选择 '+esc(cat.name)+' 配件套餐</h2><p>底部左右滑动切换套餐；「测算」直接出结果，「加购」添加其他配件</p></div>';
   h += '<div class="card">';
   if(cur){
     var on = state.pack===cur.id;
@@ -406,9 +407,8 @@ function viewPack(){
           '<span class="ar">录单 ¥'+fmt(it.rec)+'</span><button class="add" data-action="addExtra" data-v="'+cur.id+'" data-i="'+i+'">+加购</button></div>';
       }).join('') + '</div>' +
       '<div class="apack-btns"><button class="pick-btn'+(on?' on':'')+'" data-action="pack" data-v="'+cur.id+'">'+(on?'✓ 已选此套餐':'选此套餐')+'</button></div></div>';
-    h += '<div class="skip-line"><button data-action="noPack">'+(pack?'取消已选套餐':'不选套餐，下一步')+'</button></div>';
   }else{
-    h += '<div class="sub" style="text-align:center;padding:16px 0">该品类暂无套餐，直接下一步即可</div>';
+    h += '<div class="sub" style="text-align:center;padding:16px 0">该品类暂无套餐，直接测算或加购即可</div>';
   }
   h += '</div>';
 
@@ -417,8 +417,10 @@ function viewPack(){
       var a=String(p.name||'').split(' · ');
       return '<button class="ptab'+(p.id===pid?' on':'')+'" data-action="packTab" data-v="'+p.id+'"><b>'+esc(shortPack(p.name))+'</b>' +
         '<span>¥'+fmt(p.price)+(a[1]?' · '+esc(a[1]):'')+'</span>'+(state.pack===p.id?'<i class="ck">✓</i>':'')+'</button>';
-    }).join('') + '<button class="ptab none'+(cur?'':' on')+'" data-action="noPackTab"><b>不选</b></button></div></div>';
-  return h + footbar('dev','other',true,'下一步：其他配件', tabs);
+    }).join('') + '<button class="ptab none" data-action="noPackTab"><b>不选</b></button></div></div>';
+  var btns = '<button class="btn calc" style="flex:1" data-action="directResult">测算</button>' +
+             '<button class="btn next" style="flex:0 0 34%" data-action="goStep" data-v="other">加购 →</button>';
+  return h + footbar('dev','other',true,'',tabs,btns);
 }
 function viewOther(){
   var h = '<div class="step-head"><h2>③ 其他配件金额</h2><p>可手动填写，或在套餐明细里点「+加购」；没有就填 0</p></div>';
@@ -441,11 +443,12 @@ function summaryCard(){
     '<div class="chk-row"><span class="k">其他配件</span><span class="v"><b>¥'+fmt(psum)+'</b></span></div>' +
     '<div class="sum-bar"><div class="l">合计金额</div><div class="r">¥'+fmt(tot)+'</div></div></div>';
 }
-function footbar(prev,next,enabled,nextText,topHtml){
-  return '<div class="footbar'+(topHtml?' with-tabs':'')+'">' + (topHtml||'') + '<div class="in">' +
+function footbar(prev,next,enabled,nextText,topHtml,customBtns){
+  var btns = customBtns || (
     (prev?'<button class="btn line prev" data-action="goStep" data-v="'+prev+'">上一步</button>':'') +
-    '<button class="btn next" data-action="goStep" data-v="'+next+'"'+(enabled?'':' disabled')+'>'+(nextText||'下一步')+' →</button>' +
-    '</div></div>';
+    '<button class="btn next" data-action="goStep" data-v="'+next+'"'+(enabled?'':' disabled')+'>'+(nextText||'下一步')+' →</button>'
+  );
+  return '<div class="footbar'+(topHtml?' with-tabs':'')+'">' + (topHtml||'') + '<div class="in">' + btns + '</div></div>';
 }
 function viewResult(){
   var c=state.cfg, a=Number(state.amount)||0, r=a>0?rowFor(a):null;
@@ -652,6 +655,10 @@ document.addEventListener('click',function(e){
     state.pack = (state.pack===v) ? '' : v; state.viewPack=v; syncFromApple(); return;
   }
   if(a==='noPack'){ state.pack=''; state.step='other'; syncFromApple(); return; }
+  if(a==='directResult'){
+    if(!getDevOpt() && !getPack() && otherSum()<=0){ toast('请至少先选一个主机'); return; }
+    state.step='result'; save(); render(); return;
+  }
   if(a==='togglePack'){ state.openPack = (state.openPack===v) ? '' : v; render(); return; }
   if(a==='addExtra'){
     var pk=null, cp=getCat();
