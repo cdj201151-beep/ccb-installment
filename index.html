@@ -14,16 +14,22 @@
 <style>
 :root{--bg:#F2F4F8;--card:#fff;--line:#E5E9F0;--ink:#1C2430;--sub:#8A94A3;--blue:#0066B3;--blue-ink:#004A87;--blue-soft:#EAF3FB;--green:#0F9D72;--green-soft:#E6F7F1;--gold:#D8A84A}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:15px;line-height:1.45}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:15px;line-height:1.45;
+  background:
+    radial-gradient(420px 420px at 10% 10%, rgba(108,178,255,.38), transparent 72%),
+    radial-gradient(380px 380px at 92% 16%, rgba(182,152,255,.34), transparent 72%),
+    radial-gradient(420px 420px at 76% 88%, rgba(104,226,204,.30), transparent 72%),
+    linear-gradient(160deg,#E9F2FD 0%,#F3EFFC 52%,#E9F8F4 100%);
+  background-attachment:fixed}
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
 .wrap.no-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
 .page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
 .page-head .slogan{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
 .head-actions{display:flex;gap:7px}
-.circ{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer}
+.circ{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 4px 14px rgba(70,110,170,.10),inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer}
 .circ svg{width:19px;height:19px}
-.card{background:var(--card);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.72);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 6px 22px rgba(70,110,170,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 .sub{font-size:12.5px;color:var(--sub);line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
 .btn:active{opacity:.85}
@@ -102,20 +108,35 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .fab:active{transform:scale(.97)}
 .qr-box{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);text-align:center}
 .qr-box img{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}
-/* 主页：仅 4 个主机类别 */
-.cat-intro{padding:2px 2px 14px}
-.cat-intro .big{font-size:26px;font-weight:800;letter-spacing:-.6px;color:var(--blue-ink)}
-.cat-intro .desc{font-size:13px;color:var(--sub);margin-top:4px}
-.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.cat-card{background:var(--card);border-radius:18px;padding:16px 14px 14px;min-height:158px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid transparent;position:relative;overflow:hidden}
-.cat-card:active{transform:scale(.985)}
-.cat-card .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff}
+/* 主页：4 大主机品类 · 磨砂玻璃质感 */
+.cat-intro{padding:2px 2px 15px}
+.cat-intro .big{font-size:26px;font-weight:800;letter-spacing:-.6px;color:#152B42}
+.cat-intro .desc{font-size:12.5px;color:#5C7086;margin-top:4px;font-weight:600}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat-card{position:relative;overflow:hidden;border-radius:24px;padding:15px 14px 14px;min-height:166px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.36));
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 12px 30px rgba(72,112,172,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.cat-card:before{content:'';position:absolute;right:-34px;top:-34px;width:136px;height:136px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);opacity:.72;pointer-events:none}
+.cat-card:after{content:'';position:absolute;left:-26px;bottom:-46px;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85),transparent 72%);opacity:.65;pointer-events:none}
+.cat-card:active{transform:scale(.98)}
+.cat-card .ico{position:relative;z-index:1;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(140deg,var(--c1),var(--c2));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 8px 18px var(--shadow),inset 0 1px 1px rgba(255,255,255,.6)}
 .cat-card .ico svg{width:25px;height:25px}
-.cat-card .nm{font-size:19px;font-weight:800;margin-top:12px;color:var(--ink)}
-.cat-card .meta{font-size:11.5px;color:var(--sub);margin-top:3px}
-.cat-card .from{font-size:12px;color:var(--blue-ink);font-weight:700;margin-top:9px}
-.cat-card .go{position:absolute;right:13px;bottom:14px;color:var(--blue);font-size:18px;font-weight:800}
-.cat-card .bg-num{position:absolute;right:-8px;top:-18px;font-size:84px;font-weight:800;opacity:.05;pointer-events:none}
+.cat-card .body{position:relative;z-index:1}
+.cat-card .nm{font-size:19px;font-weight:800;margin-top:13px;color:#16283C;letter-spacing:-.3px}
+.cat-card .meta{font-size:11px;color:#5E7186;margin-top:3px;line-height:1.45;font-weight:600}
+.cat-card .from{display:inline-block;margin-top:9px;padding:4px 10px;border-radius:999px;font-size:12px;color:#004A87;font-weight:800;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(70,110,170,.10)}
+.cat-card .go{position:absolute;z-index:1;right:12px;bottom:13px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);color:var(--blue);font-size:17px;font-weight:800;
+  box-shadow:0 3px 10px rgba(70,110,170,.10)}
+.cat-card .bg-num{position:absolute;right:-6px;top:-16px;font-size:82px;font-weight:800;color:#fff;opacity:.32;pointer-events:none}
 /* 步骤条 */
 .stepbar{display:flex;align-items:center;gap:3px;margin:0 0 13px;padding:6px;background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
 .stepbar button{flex:1;border:0;background:transparent;padding:7px 1px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit;white-space:nowrap}
@@ -306,21 +327,27 @@ function stepbar(){
     return '<button data-action="goStep" data-v="'+s[0]+'" class="'+(i===idx?'on':(i<idx?'done':''))+'">'+(i+1)+'.'+s[1]+'</button>';
   }).join('') + '</div>';
 }
+var CAT_STYLE = {
+  iphone:'--c1:#4FA3FF;--c2:#6E6BFF;--glow:rgba(92,164,255,.58);--shadow:rgba(70,120,230,.30)',
+  ipad  :'--c1:#8C7BFF;--c2:#C46CEF;--glow:rgba(176,132,255,.56);--shadow:rgba(140,100,220,.28)',
+  watch :'--c1:#FF7A94;--c2:#FF4E6A;--glow:rgba(255,126,164,.56);--shadow:rgba(235,85,125,.28)',
+  mac   :'--c1:#F5B648;--c2:#E07A2E;--glow:rgba(255,192,104,.58);--shadow:rgba(215,135,45,.28)'
+};
 function viewCat(){
   var h = '<div class="cat-intro"><div class="big">选择主机品类</div><div class="desc">先选品类，再依次选主机、配件套餐、其他配件，最后自动合计并测算分期</div></div>';
   h += '<div class="cat-grid">' + APPLE_CATS.map(function(c){
     var min = 999999999;
     c.devices.forEach(function(d){ d.opts.forEach(function(o){ if(o.price<min) min=o.price; }); });
     var nOpt = 0; c.devices.forEach(function(d){ nOpt += d.opts.length; });
-    return '<div class="cat-card" data-action="cat" data-v="'+c.id+'">' +
+    return '<div class="cat-card" data-action="cat" data-v="'+c.id+'" style="'+(CAT_STYLE[c.id]||CAT_STYLE.iphone)+'">' +
       '<div class="bg-num">'+esc(c.name.slice(0,1))+'</div>' +
-      '<div class="ico" style="background:'+CAT_COLOR[c.id]+'">'+(CAT_ICON[c.id]||ICON.iphone)+'</div>' +
-      '<div><div class="nm">'+esc(c.name)+'</div>' +
-      '<div class="meta">'+c.devices.length+' 款主机 · '+nOpt+' 个配置 · '+c.packs.length+' 个套餐</div>' +
+      '<div class="ico">'+(CAT_ICON[c.id]||ICON.iphone)+'</div>' +
+      '<div class="body"><div class="nm">'+esc(c.name)+'</div>' +
+      '<div class="meta">'+c.devices.length+' 款机型 · '+nOpt+' 配置 · '+c.packs.length+' 套餐</div>' +
       '<div class="from">¥'+fmt(min)+' 起</div></div>' +
       '<div class="go">›</div></div>';
   }).join('') + '</div>';
-  h += '<div class="sub" style="text-align:center;margin-top:16px;line-height:1.6">官网价 '+PRICE_DATE+' 核对 · 全部计算在本机完成，数据不上传</div>';
+  h += '<div class="sub" style="text-align:center;margin-top:18px;line-height:1.6;color:#5C7086;font-weight:600">官网价 '+PRICE_DATE+' 核对 · 全部计算在本机完成，数据不上传</div>';
   return h;
 }
 function viewDev(){
