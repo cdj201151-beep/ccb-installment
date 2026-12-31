@@ -31,7 +31,6 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .head-actions{display:flex;gap:7px}
 .circ{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 4px 14px rgba(70,110,170,.10),inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer}
 .circ svg{width:19px;height:19px}
-.circ.off{background:rgba(0,102,179,.12);color:#004A87}
 .card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.72);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 6px 22px rgba(70,110,170,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 .sub{font-size:12.5px;color:var(--sub);line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
@@ -114,11 +113,6 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .fab:active{transform:scale(.97)}
 .qr-box{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);text-align:center}
 .qr-box img{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}
-/* 步骤条 */
-.stepbar{display:flex;align-items:center;gap:3px;margin:0 0 13px;padding:6px;background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
-.stepbar button{flex:1;border:0;background:transparent;padding:7px 1px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit;white-space:nowrap}
-.stepbar button.on{background:var(--blue);color:#fff}
-.stepbar button.done{color:var(--blue-ink);background:var(--blue-soft)}
 .step-head{margin:0 0 11px;padding:0 2px}
 .step-head h2{font-size:20px;font-weight:800;margin:0;color:var(--ink)}
 .step-head p{font-size:12.5px;color:var(--sub);margin:3px 0 0}
@@ -239,7 +233,7 @@ var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
 var STATE_DEF = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'card',
-  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', viewPack:'', fromApple:false, step:'dev', hideSteps:false };
+  cat:'iphone', devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', viewPack:'', fromApple:false, step:'dev' };
 var state = Object.assign({}, STATE_DEF);
 var ui = { sheet:'' };
 
@@ -251,9 +245,7 @@ var ICON = {
   iphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="5" x2="14" y2="5"/><circle cx="12" cy="19" r="1"/></svg>',
   ipad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg>',
   mac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 20h20"/></svg>',
-  watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/></svg>',
-  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="21" y2="21"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.2A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4"/><path d="M6.6 6.6C3.9 8.5 2 12 2 12s3.6 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>'
+  watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/></svg>'
 };
 var CAT_ICON = { iphone:ICON.iphone, ipad:ICON.ipad, watch:ICON.watch, mac:ICON.mac };
 var CAT_COLOR = { iphone:'#0066B3', ipad:'#5E5CE6', watch:'#0F9D72', mac:'#D98A16' };
@@ -347,14 +339,7 @@ function head(){
   return '<div class="page-head"><div><h1>建行分期测算</h1><div class="slogan">选主机 · 配套餐 · 算分期</div></div>' +
     '<div class="head-actions">' +
     '<button class="circ" data-action="cfg" title="参数设置">'+ICON.sliders+'</button>' +
-    '<button class="circ" data-action="history" title="测算历史">'+ICON.history+'</button>' +
-    '<button class="circ'+(state.hideSteps?' off':'')+'" data-action="toggleSteps" title="'+(state.hideSteps?'显示步骤条':'隐藏步骤条')+'">'+(state.hideSteps?ICON.eyeOff:ICON.eye)+'</button></div></div>';
-}
-function stepbar(){
-  var idx = STEPS.map(function(s){return s[0];}).indexOf(state.step);
-  return '<div class="stepbar">' + STEPS.map(function(s,i){
-    return '<button data-action="goStep" data-v="'+s[0]+'" class="'+(i===idx?'on':(i<idx?'done':''))+'">'+(i+1)+'.'+s[1]+'</button>';
-  }).join('') + '</div>';
+    '<button class="circ" data-action="history" title="测算历史">'+ICON.history+'</button></div></div>';
 }
 var CT_STYLE = {
   iphone:'--c1:#4FA3FF;--c2:#6E6BFF',
@@ -534,7 +519,6 @@ function officialTable(rows){
 /* ===== 渲染 ===== */
 function render(keepScroll){
   var step=state.step, h=head();
-  if(!state.hideSteps) h+=stepbar();
   if(step==='dev') h+=viewDev();
   else if(step==='pack') h+=viewPack();
   else if(step==='other') h+=viewOther();
@@ -669,9 +653,6 @@ document.addEventListener('click',function(e){
     state.step='result'; save(); render();
     if(prevStep==='result'){ var el=document.getElementById('calcResult'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
     return;
-  }
-  if(a==='toggleSteps'){
-    state.hideSteps=!state.hideSteps; save(); render(); return;
   }
   if(a==='togglePack'){ state.openPack = (state.openPack===v) ? '' : v; render(); return; }
   if(a==='addExtra'){
