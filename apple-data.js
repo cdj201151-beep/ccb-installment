@@ -164,6 +164,15 @@ var APPLE_CATS = [
           { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
           { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 }
         ]
+      },
+      {
+        "id": "ip4", "name": "iPhone 套餐四 · AirTag 四件套", "total": 846, "price": 596, "note": "单品上手动修改",
+        "items": [
+          { "n": "AirTag", "retail": 249, "rec": 149 },
+          { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 },
+          { "n": "贝尔金45W充电器", "retail": 199, "rec": 149 }
+        ]
       }
     ]
   },
