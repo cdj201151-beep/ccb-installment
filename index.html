@@ -30,11 +30,22 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .page-head h1{font-size:23px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--blue-ink)}
 .page-head .slogan{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
 .head-actions{display:flex;gap:7px}
-.circ{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 4px 14px rgba(70,110,170,.10),inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer}
+.circ{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 4px 14px rgba(70,110,170,.10),inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer}
 .circ svg{width:19px;height:19px}
 .circ.loading svg{animation:ccbspin .8s linear infinite}
 @keyframes ccbspin{to{transform:rotate(360deg)}}
+.circ.has-upd{color:#E5484D;border-color:rgba(229,72,77,.5);background:rgba(255,255,255,.82)}
+.circ.has-upd::after{content:'';position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#FF3B30;border:2px solid #fff;animation:ccbpulse 1.6s ease-out infinite}
+@keyframes ccbpulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5)}70%{box-shadow:0 0 0 7px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
 .ver{font-size:11px;font-weight:800;color:var(--sub);background:rgba(0,102,179,.08);border-radius:6px;padding:2px 6px;vertical-align:4px;letter-spacing:0}
+/* 窄屏（≤360px）收紧头部，保证标题与四个圆钮排在一行 */
+@media (max-width:360px){
+  .page-head h1{font-size:19.5px;white-space:nowrap}
+  .page-head .ver{font-size:10px;padding:1px 5px;vertical-align:3px}
+  .circ{width:32px;height:32px}
+  .circ svg{width:17px;height:17px}
+  .head-actions{gap:5px}
+}
 .card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.72);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 6px 22px rgba(70,110,170,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 .sub{font-size:12.5px;color:var(--sub);line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
@@ -109,13 +120,6 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .item .tt span{font-size:11.5px;color:var(--sub)}
 .del{border:0;background:#FFE9E7;color:#FF3B30;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-.fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
-.fab.with-tabs{bottom:calc(320px + env(safe-area-inset-bottom))}
-.fab.with-net{bottom:calc(390px + env(safe-area-inset-bottom))}
-.fab.with-ptab{bottom:calc(222px + env(safe-area-inset-bottom))}
-.fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
-.fab svg{width:19px;height:19px}
-.fab:active{transform:scale(.97)}
 .qr-box{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);text-align:center}
 .qr-box img{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}
 .step-head{margin:0 0 11px;padding:0 2px}
@@ -251,7 +255,6 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<button class="fab no-foot" id="fab" data-action="applyCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg> 办卡</button>
 <div id="toast"></div>
 <div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
 <script src="apple-data.js"></script>
@@ -267,7 +270,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'v30';
+var APP_VER = 'V3.0';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -283,9 +286,11 @@ var NETS = [
   { id:'cell', name:'蜂窝版', sub:'蜂窝网络' }
 ];
 var state = Object.assign({}, STATE_DEF);
-var ui = { sheet:'' };
+var ui = { sheet:'', hasUpdate:false };
+var UPD_LATEST = '';
 
 var ICON = {
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
   history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
   sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
@@ -473,7 +478,8 @@ function tableRows(){ return OFFICIAL.map(function(o){ return rowFor(o[0]); }); 
 function head(){
   return '<div class="page-head"><div><h1>建行分期测算 <span class="ver">'+APP_VER+'</span></h1><div class="slogan">查优惠 · 选主机 · 配套餐 · 算分期</div></div>' +
     '<div class="head-actions">' +
-    '<button class="circ" data-action="update" title="检查更新 / 刷新数据">'+ICON.refresh+'</button>' +
+    '<button class="circ" data-action="applyCard" title="扫码办卡">'+ICON.card+'</button>' +
+    '<button class="circ'+(ui.hasUpdate?' has-upd':'')+'" data-action="update" title="'+(ui.hasUpdate&&UPD_LATEST?'发现新版本 '+UPD_LATEST+'，点击更新':'检查更新 / 刷新数据')+'">'+ICON.refresh+'</button>' +
     '<button class="circ" data-action="cfg" title="参数设置">'+ICON.sliders+'</button>' +
     '<button class="circ" data-action="history" title="测算历史">'+ICON.history+'</button></div></div>';
 }
@@ -679,8 +685,6 @@ function render(keepScroll){
   var cl=step==='dev'?(' with-tabs'+(hasNetTab()?' with-net':'')):(step==='pack'?' with-ptab':'');
   app.className='wrap'+cl;
   app.innerHTML=h;
-  var fab=document.getElementById('fab');
-  fab.className='fab'+cl;
   if(step==='dev'){
     var os=document.querySelector('.offer-strip .scroll'), oc=document.querySelector('.offer-strip .etab.on');
     if(os && oc) os.scrollLeft=Math.max(0, oc.offsetLeft-(os.clientWidth-oc.clientWidth)/2);
@@ -767,6 +771,26 @@ function copyResult(){
   else toast('当前环境不支持复制');
 }
 
+/* ===== 静默检查新版本：有更新时给「更新」按钮加红点提示 ===== */
+function setUpdateBadge(on){
+  if(ui.hasUpdate===on) return;
+  ui.hasUpdate=on;
+  var b=document.querySelector('[data-action="update"]');
+  if(!b) return;
+  b.classList.toggle('has-upd', on);
+  b.title = on ? ('发现新版本 '+UPD_LATEST+'，点击更新') : '检查更新 / 刷新数据';
+}
+function checkUpdate(){
+  if(!window.fetch) return;
+  fetch('sw.js?t='+Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(t){
+      var m = t.match(/ccb-installment-([\w.]+)/);
+      UPD_LATEST = m ? m[1] : '';
+      setUpdateBadge(!!UPD_LATEST && UPD_LATEST!==APP_VER);
+    }).catch(function(){});
+}
+
 /* ===== 检查更新：清缓存 + 拉取最新页面与数据 ===== */
 function doUpdate(btn){
   if(btn && btn.classList.contains('loading')) return;
@@ -777,7 +801,7 @@ function doUpdate(btn){
     .then(function(r){ if(!r.ok) throw new Error('offline'); return r.text(); })
     .then(function(t){
       checked = true;
-      var m = t.match(/ccb-installment-(v\d+)/), latest = m ? m[1] : '';
+      var m = t.match(/ccb-installment-([\w.]+)/), latest = m ? m[1] : '';
       var clean = window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : Promise.resolve();
       return clean.then(function(){ return (latest && latest!==APP_VER) ? latest : ''; });
     })
@@ -976,6 +1000,9 @@ if(!state.dev){ var _c=getCat(), _o=_c.devices[0]?devOpts(_c.devices[0]):[]; if(
 if(appleTotal()>0){ state.amount=appleTotal(); state.fromApple=true; }
 render();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+/* 新版本提示：打开页面后静默检查一次，回到前台时再检查 */
+setTimeout(checkUpdate, 800);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkUpdate(); });
 </script>
 </body>
 </html>
