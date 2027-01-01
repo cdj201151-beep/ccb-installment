@@ -138,7 +138,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .offer-strip .scroll::-webkit-scrollbar{display:none}
 .etab{flex:none;scroll-snap-align:center;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.8);border-radius:12px;padding:7px 11px;display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;color:#24384F;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(70,110,170,.08);white-space:nowrap}
 .etab i{font-style:normal;font-size:10px;font-weight:800;color:#C97C10;background:#FFF3DC;border-radius:6px;padding:2px 5px}
-.etab.on{background:linear-gradient(135deg,#F2B13C,#D98A16);border-color:#D98A16;color:#fff;box-shadow:0 5px 14px rgba(217,138,22,.28)}
+.etab.on{background:linear-gradient(135deg,var(--t1,#F2B13C),var(--t2,#D98A16));border-color:var(--t1,#D98A16);color:#fff;box-shadow:0 5px 14px rgba(20,60,110,.22)}
 .etab.on i{background:rgba(255,255,255,.22);color:#fff}
 .etab.disabled{opacity:.5;filter:grayscale(.6)}
 /* 蜂窝 / 非蜂窝 两栏切换 */
@@ -150,7 +150,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .ntab{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:12px;padding:7px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06)}
 .ntab b{display:block;font-size:12.5px;font-weight:800}
 .ntab span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
-.ntab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.ntab.on{background:linear-gradient(135deg,var(--t1,#0066B3),var(--t2,#004A87));border-color:var(--t1,#0066B3);color:#fff;box-shadow:0 5px 14px rgba(20,60,110,.22)}
 .ntab.on span{color:rgba(255,255,255,.86)}
 /* 底部横向滑动：主机类型 + 机型 */
 .type-strip{margin:0 -12px 7px;padding:0 12px}
@@ -164,7 +164,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .ctab .ci{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;
   background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
 .ctab .ci svg{width:15px;height:15px}
-.ctab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.ctab.on{background:linear-gradient(135deg,var(--t1,#0066B3),var(--t2,#004A87));border-color:var(--t1,#0066B3);color:#fff;box-shadow:0 5px 14px rgba(20,60,110,.22)}
 .model-strip{margin:0 -12px 8px;padding:0 12px}
 .model-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
 .model-strip .lbl em{font-style:normal;color:var(--blue-ink);font-weight:800}
@@ -173,30 +173,26 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .mtab{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:12px;padding:8px 12px;min-width:88px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06)}
 .mtab b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap}
 .mtab span{display:block;font-size:11px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
-.mtab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.mtab.on{background:linear-gradient(135deg,var(--t1,#0066B3),var(--t2,#004A87));border-color:var(--t1,#0066B3);color:#fff;box-shadow:0 5px 14px rgba(20,60,110,.22)}
 .mtab.on span{color:rgba(255,255,255,.88)}
 /* 底部横向滑动：套餐 tab */
 .pack-strip .scroll{gap:8px}
 .ptab{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:13px;padding:9px 12px;min-width:112px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06);position:relative}
 .ptab b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap}
 .ptab span{display:block;font-size:11px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
-.ptab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
+.ptab.on{background:linear-gradient(135deg,var(--t1,#0066B3),var(--t2,#004A87));border-color:var(--t1,#0066B3);color:#fff;box-shadow:0 5px 14px rgba(20,60,110,.22)}
 .ptab.on span{color:rgba(255,255,255,.88)}
 .ptab .ck{position:absolute;top:5px;right:7px;font-size:10px;font-weight:800;font-style:normal;color:#0F9D72}
 .ptab.on .ck{color:#8BF0C4}
 .ptab.none{min-width:74px;text-align:center}
 .ptab.none b{margin-top:2px}
-/* ===== 标签栏交互：玻璃滑块跟随 / 按压放大 / 拖动预览 / 弹性吸附 / 滚动收缩 ===== */
+/* ===== 标签栏交互：点一下，对应颜色的玻璃滑块从原位置滑过去并选中 ===== */
 .chip-strip{position:relative;touch-action:pan-y}
 .strip-thumb{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;border-radius:12px;
-  background:linear-gradient(174deg,rgba(255,255,255,.26),rgba(255,255,255,.02) 46%,rgba(255,255,255,.12));
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.78),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.06),0 4px 12px rgba(20,70,120,.16);
-  transition:transform .44s cubic-bezier(.34,1.32,.5,1),width .44s cubic-bezier(.34,1.32,.5,1),height .44s cubic-bezier(.34,1.32,.5,1),opacity .2s ease}
-.chip-strip.dragging{scroll-snap-type:none}
-.chip-strip.dragging .strip-thumb{transition:opacity .2s ease}
-.chip-pop{position:fixed!important;z-index:80;pointer-events:none;margin:0!important;transform-origin:center center;
-  box-shadow:0 14px 30px rgba(14,52,96,.30),0 2px 6px rgba(14,52,96,.18);
-  transition:transform .2s cubic-bezier(.34,1.32,.5,1),left .2s cubic-bezier(.34,1.32,.5,1),top .2s cubic-bezier(.34,1.32,.5,1),width .2s cubic-bezier(.34,1.32,.5,1),height .2s cubic-bezier(.34,1.32,.5,1),opacity .16s linear}
+  background-color:var(--tint,rgba(255,255,255,.2));
+  background-image:linear-gradient(174deg,rgba(255,255,255,.38),rgba(255,255,255,.02) 46%,rgba(255,255,255,.18));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.82),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.06),0 4px 12px rgba(20,70,120,.16);
+  transition:transform .44s cubic-bezier(.34,1.32,.5,1),width .44s cubic-bezier(.34,1.32,.5,1),height .44s cubic-bezier(.34,1.32,.5,1),background-color .36s ease,opacity .2s ease}
 /* 内容区滚动时，标签栏收成紧凑胶囊 */
 .footbar{transition:padding .3s cubic-bezier(.34,1.32,.5,1)}
 .footbar .lbl{max-height:34px;overflow:hidden;transition:max-height .3s cubic-bezier(.34,1.32,.5,1),opacity .18s ease,margin .3s cubic-bezier(.34,1.32,.5,1)}
@@ -285,7 +281,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'v31';
+var APP_VER = 'v32';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -300,6 +296,20 @@ var NETS = [
   { id:'wifi', name:'非蜂窝版', sub:'无线局域网' },
   { id:'cell', name:'蜂窝版', sub:'蜂窝网络' }
 ];
+/* 各栏目选中主色：选中胶囊与滑块用同一组颜色，点哪一项，对应颜色的滑块就滑到哪 */
+var TINTS = {
+  retail:['#2E7CD6','#0B4E96','46,124,214'],
+  edu   :['#F2B13C','#D98A16','232,158,40'],
+  dg    :['#F0645A','#C9342C','224,90,80'],
+  iphone:['#3E8FEE','#4C57D0','70,140,238'],
+  ipad  :['#8C72F5','#A855E0','140,114,245'],
+  watch :['#F2708A','#DE4560','242,112,138'],
+  mac   :['#EFA63F','#D4701F','239,166,63']
+};
+function tintVars(k){
+  var t=TINTS[k]||TINTS.retail;
+  return '--t1:'+t[0]+';--t2:'+t[1]+';--tint:rgba('+t[2]+',.22)';
+}
 var state = Object.assign({}, STATE_DEF);
 var ui = { sheet:'' };
 
@@ -519,7 +529,7 @@ function viewDev(){
   else if(state.offer==='dg' && !hasDg(cat))
     guide = '<div class="eduguide">DG 优惠适用于 iPhone 17 / Air / 18 Pro·Max、Watch S12、MacBook Air M5 13/15 英寸，'+esc(cat.name)+' 暂无 DG 优惠。<button class="linkbtn" data-action="goDgCat">看 DG 优惠机型</button></div>';
   var netTabs = hasNetTab() ? '<div class="net-strip"><div class="lbl"><span>机型版本</span><em>'+(state.net==='cell'?'蜂窝网络':'无线局域网')+'</em></div><div class="scroll chip-strip" data-strip="net"><i class="strip-thumb"></i>' + NETS.map(function(n){
-      return '<button class="ntab'+(state.net===n.id?' on':'')+'" data-action="net" data-v="'+n.id+'"><b>'+n.name+'</b><span>'+n.sub+'</span></button>';
+      return '<button class="ntab'+(state.net===n.id?' on':'')+'" data-action="net" data-v="'+n.id+'" style="'+tintVars(cat.id)+'"><b>'+n.name+'</b><span>'+n.sub+'</span></button>';
     }).join('') + '</div></div>' : '';
   var h = '<div class="step-head"><h2>① 选择主机</h2><p>先选优惠方案与主机类型，再滑动选机型、点选容量 / 内存</p></div>';
   h += '<div class="card"><div class="dev-head"><b>'+esc(cur.name)+'</b><a href="'+cur.url+'" target="_blank" rel="noopener">官网 ↗</a></div>' +
@@ -544,11 +554,11 @@ function viewDev(){
   var offerTabs = '<div class="offer-strip"><div class="lbl"><span>'+offerLbl+'</span><em>'+offerLblRight(cat)+'</em></div>' +
     '<div class="scroll chip-strip" data-strip="offer"><i class="strip-thumb"></i>' + OFFERS.map(function(of){
       var no = of.id==='edu' && !allowEdu();
-      return '<button class="etab'+(of.id===state.offer?' on':'')+(no?' disabled':'')+'" data-action="'+(no?'eduNone':'offer')+'" data-v="'+of.id+'">'+of.name+(of.tag?'<i>'+esc(of.tag)+'</i>':'')+'</button>';
+      return '<button class="etab'+(of.id===state.offer?' on':'')+(no?' disabled':'')+'" data-action="'+(no?'eduNone':'offer')+'" data-v="'+of.id+'" style="'+tintVars(of.id)+'">'+of.name+(of.tag?'<i>'+esc(of.tag)+'</i>':'')+'</button>';
     }).join('') + '</div></div>';
   var typeTabs = '<div class="type-strip"><div class="lbl"><span>主机类型</span><em>'+APPLE_CATS.length+' 类</em></div>' +
     '<div class="scroll chip-strip" data-strip="type"><i class="strip-thumb"></i>' + APPLE_CATS.map(function(c){
-      return '<button class="ctab'+(c.id===state.cat?' on':'')+'" data-action="cat" data-v="'+c.id+'" style="'+(CT_STYLE[c.id]||'')+'">' +
+      return '<button class="ctab'+(c.id===state.cat?' on':'')+'" data-action="cat" data-v="'+c.id+'" style="'+(CT_STYLE[c.id]||'')+';'+tintVars(c.id)+'">' +
         '<span class="ci">'+(CAT_ICON[c.id]||ICON.iphone)+'</span>'+esc(c.name)+'</button>';
     }).join('') + '</div></div>';
   var modelTabs = '<div class="model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 机型</span><em>'+(idx+1)+' / '+list.length+'</em></div>' +
@@ -556,7 +566,7 @@ function viewDev(){
       var o2=devOpts(d), m=999999999;
       o2.forEach(function(o){ var p=optPrice(o); if(p<m) m=p; });
       var none=!o2.length;
-      return '<button class="mtab'+(i===idx?' on':'')+(none?' dim':'')+'" data-action="model" data-v="'+i+'"><b>'+esc(shortModel(d.name))+'</b><span>'+(none?'仅蜂窝版':'¥'+fmt(m)+' 起')+'</span></button>';
+      return '<button class="mtab'+(i===idx?' on':'')+(none?' dim':'')+'" data-action="model" data-v="'+i+'" style="'+tintVars(cat.id)+'"><b>'+esc(shortModel(d.name))+'</b><span>'+(none?'仅蜂窝版':'¥'+fmt(m)+' 起')+'</span></button>';
     }).join('') + '</div></div>';
   return h + footbar(null,'pack',true,'', offerTabs + typeTabs + modelTabs, dualBtns('dev'));
 }
@@ -592,7 +602,7 @@ function viewPack(){
   var tabs = '<div class="pack-strip model-strip"><div class="lbl"><span>滑动选择 '+esc(cat.name)+' 套餐</span><em>'+(idx+1)+' / '+cat.packs.length+'</em></div>' +
     '<div class="scroll chip-strip" data-strip="pack"><i class="strip-thumb"></i>' + cat.packs.map(function(p){
       var a=String(p.name||'').split(' · ');
-      return '<button class="ptab'+(p.id===pid?' on':'')+'" data-action="packTab" data-v="'+p.id+'"><b>'+esc(shortPack(p.name))+'</b>' +
+      return '<button class="ptab'+(p.id===pid?' on':'')+'" data-action="packTab" data-v="'+p.id+'" style="'+tintVars(cat.id)+'"><b>'+esc(shortPack(p.name))+'</b>' +
         '<span>¥'+fmt(p.price)+(a[1]?' · '+esc(a[1]):'')+'</span>'+(state.pack===p.id?'<i class="ck">✓</i>':'')+'</button>';
     }).join('') + '<button class="ptab none" data-action="noPackTab"><b>不选</b></button></div></div>';
   return h + footbar('dev','other',true,'',tabs,dualBtns('pack'));
@@ -688,6 +698,7 @@ function officialTable(rows){
 
 /* ===== 渲染 ===== */
 function render(keepScroll){
+  captureThumbs();
   var step=state.step, h=head();
   if(step==='dev') h+=viewDev();
   else if(step==='pack') h+=viewPack();
@@ -991,11 +1002,24 @@ document.addEventListener('input',function(e){
 });
 mask.addEventListener('click',function(e){ if(e.target===mask) closeSheet(); });
 
-/* ===== 标签栏：玻璃滑块跟随 / 按压 1.5 倍 / 拖动预览 / 弹性吸附 / 滚动收缩 ===== */
-var THUMB_POS = {}, DRAG = null, SUPPRESS_CLICK = false, DRAG_RAF = 0, SHRINK_RAF = false;
-function stripChips(sc){ return sc.querySelectorAll('button[data-action]'); }
+/* ===== 标签栏：点一下，对应颜色的玻璃滑块从原位置滑过去并选中 ===== */
+var THUMB_POS = {}, THUMB_FROM = {}, SHRINK_RAF = false;
 function activeChip(sc){ return sc.querySelector('button.on'); }
 function setThumb(th,x,y,w,h){ th.style.width=w+'px'; th.style.height=h+'px'; th.style.transform='translate3d('+x+'px,'+y+'px,0)'; }
+/* 重绘前记下滑块此刻在可视区里的位置，重绘后接着从这里滑过去，避免位置跳动 */
+function captureThumbs(){
+  var strips=document.querySelectorAll('.chip-strip');
+  for(var i=0;i<strips.length;i++){
+    var sc=strips[i], key=sc.getAttribute('data-strip'), th=sc.querySelector('.strip-thumb');
+    if(!key || !th || th.style.opacity==='' || th.style.opacity==='0') continue;
+    var sr=sc.getBoundingClientRect(), r=th.getBoundingClientRect();
+    if(r.width<=0) continue;
+    /* 标签栏收起时整条被 scale 缩小，换算回未缩放的坐标 */
+    var k = sc.offsetWidth ? sr.width/sc.offsetWidth : 1;
+    var pad = k>0 ? (1-k)*sc.offsetWidth/2 : 0;
+    if(k>0) THUMB_FROM[key]={vx:((r.left-sr.left)-pad)/k, w:r.width/k};
+  }
+}
 function placeThumbs(animate){
   var strips=document.querySelectorAll('.chip-strip');
   for(var i=0;i<strips.length;i++){
@@ -1003,12 +1027,17 @@ function placeThumbs(animate){
       var key=sc.getAttribute('data-strip'), th=sc.querySelector('.strip-thumb');
       if(!key || !th) return;
       var on=activeChip(sc);
-      if(!on){ th.style.opacity='0'; return; }
-      var g={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}, prev=THUMB_POS[key];
+      if(!on){ th.style.opacity='0'; delete THUMB_POS[key]; delete THUMB_FROM[key]; return; }
+      /* 滑块颜色跟随选中标签 */
+      var tint=getComputedStyle(on).getPropertyValue('--tint');
+      if(tint) th.style.setProperty('--tint', tint.trim());
+      var g={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight};
+      var f=THUMB_FROM[key];
+      var prev = f ? {x:f.vx+sc.scrollLeft, w:f.w} : (THUMB_POS[key] || null);
       th.style.opacity='1';
-      if(animate && prev && (prev.x!==g.x||prev.y!==g.y||prev.w!==g.w||prev.h!==g.h)){
-        /* 从上一处位置弹性滑到新标签 */
-        th.style.transition='none'; setThumb(th,prev.x,prev.y,prev.w,prev.h);
+      if(animate && prev && (Math.abs(prev.x-g.x)>0.5 || Math.abs(prev.w-g.w)>0.5)){
+        /* 从上一处位置弹性滑到被点中的标签 */
+        th.style.transition='none'; setThumb(th,prev.x,g.y,prev.w,g.h);
         void th.offsetWidth; th.style.transition='';
         setThumb(th,g.x,g.y,g.w,g.h);
       }else{
@@ -1016,101 +1045,10 @@ function placeThumbs(animate){
         void th.offsetWidth; th.style.transition='';
       }
       THUMB_POS[key]=g;
+      delete THUMB_FROM[key];
     })(strips[i]);
   }
 }
-function nearestChip(sc, px){
-  var cs=stripChips(sc), best=null, bd=1e9;
-  for(var i=0;i<cs.length;i++){
-    var r=cs[i].getBoundingClientRect(), d=Math.abs(r.left+r.width/2-px);
-    if(d<bd){ bd=d; best=cs[i]; }
-  }
-  return best;
-}
-function popFor(chip){
-  var pop=chip.cloneNode(true);
-  pop.className=chip.className+' chip-pop';
-  pop.removeAttribute('data-action'); pop.removeAttribute('data-v'); pop.removeAttribute('data-i');
-  var r=chip.getBoundingClientRect();
-  pop.style.left=r.left+'px'; pop.style.top=r.top+'px';
-  pop.style.width=r.width+'px'; pop.style.height=r.height+'px';
-  pop.style.transform='scale(1)';
-  document.body.appendChild(pop);
-  requestAnimationFrame(function(){ pop.style.transform='scale(1.5)'; });
-  return pop;
-}
-function movePop(pop, chip){
-  var r=chip.getBoundingClientRect();
-  pop.style.left=r.left+'px'; pop.style.top=r.top+'px';
-  pop.style.width=r.width+'px'; pop.style.height=r.height+'px';
-}
-function dragApply(){
-  if(!DRAG) return;
-  var sc=DRAG.sc, r=sc.getBoundingClientRect(), px=DRAG.px;
-  var near=nearestChip(sc,px); if(!near) return;
-  var th=sc.querySelector('.strip-thumb');
-  if(th){
-    var w=near.offsetWidth, h=near.offsetHeight, y=near.offsetTop;
-    var cx=px-r.left+sc.scrollLeft;
-    var x=Math.max(0, Math.min(sc.scrollWidth-w, cx-w/2));
-    setThumb(th,x,y,w,h);
-    THUMB_POS[DRAG.key]={x:x,y:y,w:w,h:h};
-  }
-  if(DRAG.pop) movePop(DRAG.pop, near);
-  DRAG.near=near;
-}
-function dragLoop(){
-  if(!DRAG || !DRAG.moved){ DRAG_RAF=0; return; }
-  var sc=DRAG.sc, r=sc.getBoundingClientRect(), edge=34, sp=0;
-  if(DRAG.px < r.left+edge) sp=-Math.max(4, Math.ceil((r.left+edge-DRAG.px)/3));
-  else if(DRAG.px > r.right-edge) sp=Math.max(4, Math.ceil((DRAG.px-(r.right-edge))/3));
-  if(sp){
-    var before=sc.scrollLeft; sc.scrollLeft=before+sp;
-    if(sc.scrollLeft!==before) dragApply();
-  }
-  DRAG_RAF=requestAnimationFrame(dragLoop);
-}
-function endDrag(e, cancel){
-  if(!DRAG) return;
-  var d=DRAG; DRAG=null;
-  d.sc.classList.remove('dragging');
-  if(d.pop){
-    var pop=d.pop;
-    pop.style.transform='scale(1.12)'; pop.style.opacity='0';
-    setTimeout(function(){ if(pop.parentNode) pop.parentNode.removeChild(pop); }, 180);
-  }
-  if(d.moved && !cancel && e){
-    /* 松手后按最近标签落位，滑块弹性吸附过去 */
-    SUPPRESS_CLICK=true;
-    setTimeout(function(){ SUPPRESS_CLICK=false; }, 420);
-    var near=nearestChip(d.sc, e.clientX) || d.chip;
-    near.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
-  }
-}
-document.addEventListener('pointerdown', function(e){
-  if(e.pointerType==='mouse' && e.button!==0) return;
-  var chip=e.target && e.target.closest ? e.target.closest('.chip-strip button[data-action]') : null;
-  if(!chip) return;
-  var sc=chip.closest('.chip-strip'); if(!sc) return;
-  if(DRAG) endDrag(null, true);
-  DRAG={sc:sc, key:sc.getAttribute('data-strip'), chip:chip, x0:e.clientX, px:e.clientX, moved:false, near:chip, pop:null};
-  DRAG.pop=popFor(chip);
-}, {passive:true});
-document.addEventListener('pointermove', function(e){
-  if(!DRAG) return;
-  DRAG.px=e.clientX;
-  if(!DRAG.moved && Math.abs(e.clientX-DRAG.x0)>6){
-    DRAG.moved=true; DRAG.sc.classList.add('dragging');
-    if(!DRAG_RAF) DRAG_RAF=requestAnimationFrame(dragLoop);
-  }
-  if(DRAG.moved) dragApply();
-}, {passive:true});
-document.addEventListener('pointerup', function(e){ endDrag(e,false); }, true);
-document.addEventListener('pointercancel', function(e){ endDrag(e,true); }, true);
-/* 拖动松手后拦掉浏览器补发的那次 click，避免重复触发 */
-document.addEventListener('click', function(e){
-  if(SUPPRESS_CLICK && e.isTrusted){ e.stopPropagation(); e.preventDefault(); SUPPRESS_CLICK=false; }
-}, true);
 /* 内容向下滚动时标签栏收缩成紧凑胶囊 */
 function syncShrink(){
   var fb=document.querySelector('.footbar');
