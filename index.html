@@ -32,6 +32,9 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .head-actions{display:flex;gap:7px}
 .circ{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:0 4px 14px rgba(70,110,170,.10),inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer}
 .circ svg{width:19px;height:19px}
+.circ.loading svg{animation:ccbspin .8s linear infinite}
+@keyframes ccbspin{to{transform:rotate(360deg)}}
+.ver{font-size:11px;font-weight:800;color:var(--sub);background:rgba(0,102,179,.08);border-radius:6px;padding:2px 6px;vertical-align:4px;letter-spacing:0}
 .card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.72);border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 6px 22px rgba(70,110,170,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 .sub{font-size:12.5px;color:var(--sub);line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
@@ -264,6 +267,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
+var APP_VER = 'v21';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -282,6 +286,7 @@ var ui = { sheet:'' };
 
 var ICON = {
   history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
   sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -429,8 +434,9 @@ function tableRows(){ return OFFICIAL.map(function(o){ return rowFor(o[0]); }); 
 
 /* ===== 步骤视图 ===== */
 function head(){
-  return '<div class="page-head"><div><h1>建行分期测算</h1><div class="slogan">查优惠 · 选主机 · 配套餐 · 算分期</div></div>' +
+  return '<div class="page-head"><div><h1>建行分期测算 <span class="ver">'+APP_VER+'</span></h1><div class="slogan">查优惠 · 选主机 · 配套餐 · 算分期</div></div>' +
     '<div class="head-actions">' +
+    '<button class="circ" data-action="update" title="检查更新 / 刷新数据">'+ICON.refresh+'</button>' +
     '<button class="circ" data-action="cfg" title="参数设置">'+ICON.sliders+'</button>' +
     '<button class="circ" data-action="history" title="测算历史">'+ICON.history+'</button></div></div>';
 }
@@ -711,10 +717,33 @@ function copyResult(){
   else toast('当前环境不支持复制');
 }
 
+/* ===== 检查更新：清缓存 + 拉取最新页面与数据 ===== */
+function doUpdate(btn){
+  if(btn && btn.classList.contains('loading')) return;
+  if(btn) btn.classList.add('loading');
+  toast('正在检查更新…');
+  var checked = false;
+  fetch('sw.js?t='+Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('offline'); return r.text(); })
+    .then(function(t){
+      checked = true;
+      var m = t.match(/ccb-installment-(v\d+)/), latest = m ? m[1] : '';
+      var clean = window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : Promise.resolve();
+      return clean.then(function(){ return (latest && latest!==APP_VER) ? latest : ''; });
+    })
+    .catch(function(){ return ''; })
+    .then(function(newer){
+      if('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function(reg){ if(reg) reg.update().catch(function(){}); }).catch(function(){});
+      toast(newer ? ('发现新版本 '+newer+'，正在更新…') : (checked ? '已是最新版本，正在刷新…' : '离线模式，正在重新加载…'));
+      setTimeout(function(){ location.replace(location.pathname + '?r=' + Date.now()); }, 650);
+    });
+}
+
 /* ===== 事件 ===== */
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-action]'); if(!el) return;
   var a=el.dataset.action, v=el.dataset.v;
+  if(a==='update'){ doUpdate(el); return; }
   if(a==='eduNone'){ toast('iPhone 在教育商店与官网同价，无专属教育优惠价；iPad / Watch / Mac 有教育优惠'); return; }
   if(a==='goEduCat'){
     state.cat='ipad'; state.offer='edu'; state.net='wifi'; state.devModel=0; state.dev='';
