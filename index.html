@@ -267,7 +267,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'v26';
+var APP_VER = 'v27';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -420,12 +420,20 @@ function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 function r2(v){ return Math.round((v+Number.EPSILON)*100)/100; }
 function fmt(v){ var n=r2(v); return Number.isInteger(n)?String(n):String(n); }
 function isDef(){ var c=state.cfg; return c.r3===DEF.r3 && c.r6===DEF.r6 && c.discRate===DEF.discRate && c.discFix===DEF.discFix; }
-function discount(a){ return Math.max(0, Math.round(a*state.cfg.discRate/100 - state.cfg.discFix)); }
+function tierFor(a){
+  /* 满减按整 1000 元档位取档：3399 按 3000 档、999 未满 1000 档为 0 */
+  return Math.floor(Math.max(0, Number(a)||0) / 1000) * 1000;
+}
+function discount(a){
+  var tier = tierFor(a);
+  if(tier < 1000) return 0;
+  return Math.max(0, Math.round(tier*state.cfg.discRate/100 - state.cfg.discFix));
+}
 function calc(a){
-  var disc = discount(a), base = Math.max(0, a - disc), c = state.cfg;
+  var tier = tierFor(a), disc = discount(a), base = Math.max(0, a - disc), c = state.cfg;
   var f3p = r2(base*c.r3/100), f3t = r2(base*c.r3/100*3);
   var f6p = r2(base*c.r6/100), f6t = r2(base*c.r6/100*6);
-  return { amount:a, disc:disc, base:base,
+  return { amount:a, tier:tier, disc:disc, base:base,
     f3p:f3p, f3t:f3t, pay3p:r2(base/3+f3p), total3:r2(base+f3t),
     f6p:f6p, f6t:f6t, pay6p:r2(base/6+f6p), total6:r2(base+f6t) };
 }
@@ -434,7 +442,7 @@ function rowFor(a){
   if(isDef()){
     for(var i=0;i<OFFICIAL.length;i++) if(OFFICIAL[i][0]===a){
       var o=OFFICIAL[i], base=a-o[1];
-      return { amount:a, disc:o[1], base:base,
+      return { amount:a, tier:a, disc:o[1], base:base,
         f3p:o[2], f3t:o[3], pay3p:r2(base/3+o[2]), total3:r2(base+o[3]),
         f6p:o[4], f6t:o[5], pay6p:r2(base/6+o[4]), total6:r2(base+o[5]), official:true };
     }
@@ -594,7 +602,7 @@ function viewResult(){
          '<span class="tag'+(r.official?'':' g')+'">'+(r.official?'官方表原值':'按当前参数测算')+'</span></div>' +
          '<div class="stat-grid">' +
          '<div class="stat"><div class="k">分期金额</div><div class="v">¥'+fmt(r.amount)+'</div></div>' +
-         '<div class="stat"><div class="k">满减金额</div><div class="v g">−'+fmt(r.disc)+'</div></div>' +
+         '<div class="stat"><div class="k">'+(r.tier>0?'满减（¥'+fmt(r.tier)+'档）':'满减金额')+'</div><div class="v g">−'+fmt(r.disc)+'</div></div>' +
          '<div class="stat"><div class="k">分期本金</div><div class="v">¥'+fmt(r.base)+'</div></div>' +
          '</div>' +
          '<div class="plan"><div class="plan-h"><b>3 期 · '+c.r3+'%/期</b><span class="sub">共 3 个月</span></div>' +
@@ -673,11 +681,11 @@ function closeSheet(){ mask.classList.remove('show'); document.body.style.overfl
 function showCfg(){
   var c=state.cfg;
   var h = '<h2>参数设置<button class="x" data-action="closeSheet">×</button></h2>' +
-    '<div class="sub" style="margin-bottom:12px">默认按建行活动海报：3期 0.52%/期、6期 0.39%/期，满减 = 金额 × 6% − 4 元。如活动调整可在此修改。</div>' +
+    '<div class="sub" style="margin-bottom:12px">默认按建行活动海报：3期 0.52%/期、6期 0.39%/期。满减按整 1000 元档位计算：档位金额 × 6% − 4 元（如 3399 按 3000 档减 176 元；未满 1000 不减）。如活动调整可在此修改。</div>' +
     '<div class="field"><label>3期费率（% / 期）</label><input type="number" class="small" id="r3Inp" step="0.01" min="0" value="'+c.r3+'"></div>' +
     '<div class="field"><label>6期费率（% / 期）</label><input type="number" class="small" id="r6Inp" step="0.01" min="0" value="'+c.r6+'"></div>' +
-    '<div class="field"><label>满减比例（%）</label><input type="number" class="small" id="drInp" step="0.1" min="0" value="'+c.discRate+'"></div>' +
-    '<div class="field"><label>满减固定减免（元）</label><input type="number" class="small" id="dfInp" step="1" min="0" value="'+c.discFix+'"></div>' +
+    '<div class="field"><label>满减比例（% / 每 1000 元档）</label><input type="number" class="small" id="drInp" step="0.1" min="0" value="'+c.discRate+'"></div>' +
+    '<div class="field"><label>满减固定减免（元 / 档）</label><input type="number" class="small" id="dfInp" step="1" min="0" value="'+c.discFix+'"></div>' +
     '<div class="row"><button class="btn" style="flex:1" data-action="applyCfg">保存参数</button>' +
     '<button class="btn line" style="flex:1" data-action="resetCfg">恢复默认</button></div>';
   openSheet(h);
@@ -729,7 +737,7 @@ function copyResult(){
       '；其他配件 ¥'+fmt(otherSum())+'\n';
   }
   var txt='建行分期测算（3期 '+c.r3+'%/期，6期 '+c.r6+'%/期）\n'+src+
-    '分期金额：¥'+fmt(r.amount)+'，满减：'+fmt(r.disc)+'，分期本金：¥'+fmt(r.base)+'\n'+
+    '分期金额：¥'+fmt(r.amount)+'（满减按 ¥'+fmt(r.tier||0)+' 档：'+fmt(r.disc)+'），分期本金：¥'+fmt(r.base)+'\n'+
     '3期：每期手续费 '+fmt(r.f3p)+' 元，手续费合计 '+fmt(r.f3t)+' 元，每期应还 ¥'+fmt(r.pay3p)+'\n'+
     '6期：每期手续费 '+fmt(r.f6p)+' 元，手续费合计 '+fmt(r.f6t)+' 元，每期应还 ¥'+fmt(r.pay6p)+'\n'+
     '费率与费用以实际活动及页面展示为准';
