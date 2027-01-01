@@ -23,7 +23,7 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
   background-attachment:fixed}
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
 .wrap.no-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.wrap.with-tabs{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
+.wrap.with-tabs{padding-bottom:calc(345px + env(safe-area-inset-bottom))}
 .wrap.with-net{padding-bottom:calc(420px + env(safe-area-inset-bottom))}
 .wrap.with-ptab{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 .page-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
@@ -110,7 +110,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .del{border:0;background:#FFE9E7;color:#FF3B30;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
 .mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .fab{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(135deg,#F2B13C,#D98A16);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.22);cursor:pointer;font-family:inherit}
-.fab.with-tabs{bottom:calc(334px + env(safe-area-inset-bottom))}
+.fab.with-tabs{bottom:calc(320px + env(safe-area-inset-bottom))}
 .fab.with-net{bottom:calc(390px + env(safe-area-inset-bottom))}
 .fab.with-ptab{bottom:calc(222px + env(safe-area-inset-bottom))}
 .fab.no-foot{bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -122,14 +122,14 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .step-head h2{font-size:20px;font-weight:800;margin:0;color:var(--ink)}
 .step-head p{font-size:12.5px;color:var(--sub);margin:3px 0 0}
 /* 底部固定操作栏 */
-.footbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 12px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(0,0,0,.04)}
+.footbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(0,0,0,.04)}
 .footbar .in{max-width:516px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .footbar .in .btn{margin:0}
 .footbar .prev{flex:0 0 88px}
 .footbar .next{flex:1}
-.footbar.with-tabs{padding-top:5px}
+.footbar.with-tabs{padding-top:7px}
 /* 顶部横向滑动：优惠方案（多个教育优惠） */
-.offer-strip{margin:0 -12px 6px;padding:0 12px}
+.offer-strip{margin:0 -12px 8px;padding:0 12px}
 .offer-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
 .offer-strip .lbl em{font-style:normal;color:#D98A16;font-weight:800}
 .edulnk{color:var(--blue-ink);font-weight:800;text-decoration:underline;margin-left:4px}
@@ -147,20 +147,13 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
 .net-strip .lbl span{font-weight:700}
 .net-strip .lbl em{font-style:normal;color:var(--blue-ink)}
 .net-strip .scroll{display:flex;gap:8px}
-/* 主体卡片下方的蜂窝 / 非蜂窝版本切换（固定在内容区，不再挤在底栏） */
-.net-pick{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.72);border-radius:14px;padding:6px 11px;margin:0 0 9px;box-shadow:0 6px 22px rgba(70,110,170,.08),inset 0 1px 0 rgba(255,255,255,.9)}
-.net-pick .lbl{flex:none;font-size:11.5px;color:var(--sub);font-weight:800;letter-spacing:.2px;white-space:nowrap}
-.net-pick .scroll{flex:1;display:flex;gap:7px}
-.net-pick .ntab{border-radius:10px;padding:6px 8px;box-shadow:none}
-.net-pick .ntab b{font-size:12.5px}
-.net-pick .ntab span{display:none}
 .ntab{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:12px;padding:7px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(70,110,170,.06)}
 .ntab b{display:block;font-size:12.5px;font-weight:800}
 .ntab span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
 .ntab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
 .ntab.on span{color:rgba(255,255,255,.86)}
 /* 底部横向滑动：主机类型 + 机型 */
-.type-strip{margin:0 -12px 5px;padding:0 12px}
+.type-strip{margin:0 -12px 7px;padding:0 12px}
 .type-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
 .type-strip .lbl em{font-style:normal;color:var(--blue-ink);font-weight:800}
 .type-strip .scroll{position:relative;display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 0 2px}
@@ -172,7 +165,7 @@ tr.pick td,tr.pick td:first-child{background:var(--blue-soft)}
   background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
 .ctab .ci svg{width:15px;height:15px}
 .ctab.on{background:linear-gradient(135deg,#0066B3,#004A87);border-color:#0066B3;color:#fff;box-shadow:0 5px 14px rgba(0,102,179,.28)}
-.model-strip{margin:0 -12px 6px;padding:0 12px}
+.model-strip{margin:0 -12px 8px;padding:0 12px}
 .model-strip .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
 .model-strip .lbl em{font-style:normal;color:var(--blue-ink);font-weight:800}
 .model-strip .scroll{position:relative;display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 0 2px}
@@ -507,7 +500,7 @@ function viewDev(){
     guide = '<div class="eduguide">iPhone 在 Apple 教育商店与官网同价，无专属教育优惠价。<button class="linkbtn" data-action="goEduCat">看 iPad / Watch / Mac 教育优惠</button></div>';
   else if(state.offer==='dg' && !hasDg(cat))
     guide = '<div class="eduguide">DG 优惠适用于 iPhone 17 / Air / 18 Pro·Max、Watch S12、MacBook Air M5 13/15 英寸，'+esc(cat.name)+' 暂无 DG 优惠。<button class="linkbtn" data-action="goDgCat">看 DG 优惠机型</button></div>';
-  var netPick = hasNetTab() ? '<div class="net-pick"><div class="lbl">机型版本</div><div class="scroll">' + NETS.map(function(n){
+  var netTabs = hasNetTab() ? '<div class="net-strip"><div class="lbl"><span>机型版本</span><em>'+(state.net==='cell'?'蜂窝网络':'无线局域网')+'</em></div><div class="scroll">' + NETS.map(function(n){
       return '<button class="ntab'+(state.net===n.id?' on':'')+'" data-action="net" data-v="'+n.id+'"><b>'+n.name+'</b><span>'+n.sub+'</span></button>';
     }).join('') + '</div></div>' : '';
   var h = '<div class="step-head"><h2>① 选择主机</h2><p>先选优惠方案与主机类型，再滑动选机型、点选容量 / 内存</p></div>';
@@ -525,7 +518,7 @@ function viewDev(){
     }).join('') + '</div>';
   }
   h += '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+list.length+' · 左右滑动下方机型栏切换</div></div>';
-  h += netPick;
+  h += netTabs;
 
   var offerLbl = state.offer==='edu'
     ? '优惠方案 · 教育优惠 <a class="edulnk" href="https://www.apple.com.cn/cn-edu/store?afid=p240%7Cba~p945_kw7574&cid=aos-cn-kwba-txt-edu" target="_blank" rel="noopener">教育商店 ↗</a>'
@@ -683,7 +676,7 @@ function render(keepScroll){
   else if(step==='other') h+=viewOther();
   else h+=viewResult();
   var app=document.getElementById('app');
-  var cl=step==='dev'?' with-tabs':(step==='pack'?' with-ptab':'');
+  var cl=step==='dev'?(' with-tabs'+(hasNetTab()?' with-net':'')):(step==='pack'?' with-ptab':'');
   app.className='wrap'+cl;
   app.innerHTML=h;
   var fab=document.getElementById('fab');
