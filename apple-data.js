@@ -138,6 +138,33 @@ var APPLE_CATS = [
       }
     ],
     packs: [
+      {
+        "id": "ip1", "name": "iPhone 套餐一 · 四件套", "total": 796, "price": 596, "note": "单品上手动修改",
+        "items": [
+          { "n": "贝尔金45W充电器", "retail": 199, "rec": 149 },
+          { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 },
+          { "n": "全品牌镜头膜", "retail": 199, "rec": 149 }
+        ]
+      },
+      {
+        "id": "ip2", "name": "iPhone 套餐二 · 折叠屏四件套", "total": 896, "price": 696, "note": "单品上手动修改",
+        "items": [
+          { "n": "贝尔金45W充电器", "retail": 199, "rec": 149 },
+          { "n": "全品牌保护壳", "retail": 299, "rec": 249 },
+          { "n": "全品牌屏幕膜（外屏）", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜（内屏）", "retail": 199, "rec": 149 }
+        ]
+      },
+      {
+        "id": "ip3", "name": "iPhone 套餐三 · 移动电源四件套", "total": 996, "price": 746, "note": "单品上手动修改",
+        "items": [
+          { "n": "全品牌移动电源", "retail": 399, "rec": 299 },
+          { "n": "贝尔金45W充电器", "retail": 199, "rec": 149 },
+          { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 }
+        ]
+      }
     ]
   },
   {
@@ -647,6 +674,21 @@ var APPLE_CATS = [
       }
     ],
     packs: [
+      {
+        "id": "pd1", "name": "iPad 套餐一 · 两件套", "total": 398, "price": 298, "note": "备注：全系列",
+        "items": [
+          { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 }
+        ]
+      },
+      {
+        "id": "pd2", "name": "iPad 套餐二 · 三件套", "total": 697, "price": 497, "note": "备注：全系列",
+        "items": [
+          { "n": "全品牌保护壳", "retail": 199, "rec": 149 },
+          { "n": "全品牌屏幕膜", "retail": 199, "rec": 149 },
+          { "n": "全品牌触控笔", "retail": 299, "rec": 199 }
+        ]
+      }
     ]
   },
   {
@@ -897,6 +939,13 @@ var APPLE_CATS = [
       }
     ],
     packs: [
+      {
+        "id": "wt1", "name": "Apple Watch 套餐一 · 两件套", "total": 298, "price": 198, "note": "备注：全系列",
+        "items": [
+          { "n": "全品牌表带", "retail": 149, "rec": 99 },
+          { "n": "全品牌屏幕膜", "retail": 149, "rec": 99 }
+        ]
+      }
     ]
   },
   {
@@ -1374,6 +1423,24 @@ var APPLE_CATS = [
       }
     ],
     packs: [
+      {
+        "id": "mc1", "name": "Mac 套餐一 · 三件套", "total": 747, "price": 497, "note": "备注：全系列",
+        "items": [
+          { "n": "全品牌电脑包", "retail": 299, "rec": 199 },
+          { "n": "全品牌5合1屏幕膜", "retail": 299, "rec": 199 },
+          { "n": "全品牌键盘膜", "retail": 149, "rec": 99 }
+        ]
+      },
+      {
+        "id": "mc2", "name": "Mac 套餐二 · 五件套", "total": 1195, "price": 795, "note": "备注：全系列",
+        "items": [
+          { "n": "全品牌电脑包", "retail": 299, "rec": 199 },
+          { "n": "全品牌拓展坞", "retail": 299, "rec": 199 },
+          { "n": "全品牌鼠标", "retail": 149, "rec": 99 },
+          { "n": "全品牌5合1屏幕膜", "retail": 299, "rec": 199 },
+          { "n": "全品牌键盘膜", "retail": 149, "rec": 99 }
+        ]
+      }
     ]
   }
 ];
