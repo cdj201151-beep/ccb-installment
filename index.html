@@ -267,7 +267,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'v25';
+var APP_VER = 'v26';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -877,7 +877,19 @@ document.addEventListener('click',function(e){
     if(v==='pack' && state.pack) state.viewPack=state.pack;
     state.step=v; save(); render(); return;
   }
-  if(a==='restart'){ state.step='dev'; save(); render(); return; }
+  if(a==='restart'){
+    state.step='dev';
+    state.pack=''; state.viewPack=''; state.openPack='';
+    state.extras=[]; state.otherAmt=0;
+    state.devModel=0; state.dev='';
+    var rl=visibleDevices(), ro=devOpts(rl[0]||{});
+    if(!ro.length && rl.length){
+      var prevNet=state.net; state.net='cell'; ro=devOpts(rl[0]);
+      if(!ro.length) state.net=prevNet;
+    }
+    if(ro.length) state.dev=ro[0].id;
+    save(); syncFromApple(); toast('已清空已选套餐与配件，重新选购'); return;
+  }
   if(a==='amt'){
     state.amount=Number(v)||0; state.fromApple=false; save(); render();
     return;
