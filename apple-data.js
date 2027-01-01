@@ -3,6 +3,7 @@
                 total=零售总价，price=套餐价/活动价，items[].retail=零售价，items[].rec=录单价
    2) devices ：Apple 官网在售机型 + 教育优惠查询全量容量/内存档位（2026-12-31 核对）
                 opts[].cap=容量/表壳，mem=运行/统一内存，price=官网价，edu=教育优惠额，after=教育优惠价
+   3) DG 优惠 ：DG_RULES 按机型规则从官网价直减固定金额，写入 opts[].dg（2027-01-01 核对）
 */
 var PRICE_DATE = '2026-12-31';
 var APPLE_SITE = 'https://www.apple.com.cn/shop';
@@ -1377,10 +1378,27 @@ var APPLE_CATS = [
   }
 ];
 
-/* 自动生成设备与容量选项的稳定 id，便于本地保存选择 */
+/* DG 优惠规则：按官网价直减固定金额，与教育优惠互斥（2027-01-01 更新） */
+var DG_DATE = '2027-01-01';
+var DG_RULES = [
+  { cat:'iphone', match:/^iPhone 18 Pro( Max)? ·/,              off:600  },
+  { cat:'iphone', match:/^iPhone Air ·/,                        off:2800 },
+  { cat:'iphone', match:/^iPhone 17 ·/,                         off:800  },
+  { cat:'mac',    match:/^MacBook Air (13|15)英寸 · M5$/,       off:1150 },
+  { cat:'watch',  match:/^Apple Watch Series 12 ·/,             off:350  }
+];
+
+/* 自动生成设备与容量选项的稳定 id，并写入 DG 优惠额，便于本地保存选择 */
 APPLE_CATS.forEach(function(c){
   c.devices.forEach(function(d,i){
     d.id = c.id + '_d' + i;
-    d.opts.forEach(function(o,j){ o.id = d.id + '_o' + j; });
+    var dg = 0;
+    DG_RULES.forEach(function(r){
+      if(r.cat === c.id && r.match.test(d.name)) dg = Math.max(dg, r.off);
+    });
+    d.opts.forEach(function(o,j){
+      o.id = d.id + '_o' + j;
+      if(dg) o.dg = dg;
+    });
   });
 });

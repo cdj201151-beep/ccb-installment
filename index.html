@@ -267,7 +267,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'v21';
+var APP_VER = 'v22';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -275,7 +275,8 @@ var STATE_DEF = { amount:5000, cfg:Object.assign({},DEF), history:[], oView:'car
   cat:'ipad', offer:'edu', net:'wifi', eduV2:true, devModel:0, dev:'', pack:'', extras:[], otherAmt:0, openPack:'', viewPack:'', fromApple:false, step:'dev' };
 var OFFERS = [
   { id:'retail', name:'官网价', tag:'' },
-  { id:'edu', name:'教育优惠', tag:'专属' }
+  { id:'edu', name:'教育优惠', tag:'专属' },
+  { id:'dg', name:'DG优惠', tag:'直减' }
 ];
 var NETS = [
   { id:'wifi', name:'非蜂窝版', sub:'无线局域网' },
@@ -384,14 +385,24 @@ function extrasSum(){ return state.extras.reduce(function(s,x){return s+(Number(
 function otherSum(){ return (Number(state.otherAmt)||0)+extrasSum(); }
 function optPrice(o){
   if(!o) return 0;
+  if(state.offer==='dg' && o.dg) return Math.max(0, o.price - o.dg);
   return (state.offer==='edu' && o.after!=null) ? o.after : o.price;
 }
 function offerName(){ for(var i=0;i<OFFERS.length;i++) if(OFFERS[i].id===state.offer) return OFFERS[i].name; return '官网价'; }
-function offerHint(cat){
+function hasDg(cat){
+  return (cat||getCat()).devices.some(function(d){ return d.opts.some(function(o){ return o.dg>0; }); });
+}
+function offerHint(cat, id){
+  var key=(id||state.offer)==='dg' ? 'dg' : 'edu';
   var mn=999999999, mx=0;
-  cat.devices.forEach(function(d){ d.opts.forEach(function(o){ if(o.edu){ if(o.edu<mn) mn=o.edu; if(o.edu>mx) mx=o.edu; } }); });
-  if(!mx) return '同官网价';
+  cat.devices.forEach(function(d){ d.opts.forEach(function(o){ var v=o[key]; if(v && v>0){ if(v<mn) mn=v; if(v>mx) mx=v; } }); });
+  if(!mx) return key==='dg' ? '该品类无' : '同官网价';
   return mn===mx ? ('省 ¥'+fmt(mn)) : ('省 ¥'+fmt(mn)+'–'+fmt(mx));
+}
+function offerLblRight(cat){
+  if(state.offer==='dg') return offerHint(cat,'dg');
+  if(state.offer==='retail') return PRICE_DATE+' 核对';
+  return allowEdu()?'按教育商店核对':'教育商店同价';
 }
 function appleTotal(){
   var d=getDevOpt(), p=getPack();
@@ -452,31 +463,40 @@ function viewDev(){
   var min = 999999999;
   opts.forEach(function(o){ var p=optPrice(o); if(p<min) min=p; });
   var noNet = !opts.length;
-  var noEdu = state.offer==='edu' && opts.length>0 && !opts.some(function(o){ return o.after!=null; });
+  var promoOn = state.offer==='edu' || state.offer==='dg';
+  var noPromo = promoOn && opts.length>0 && !opts.some(function(o){
+    return state.offer==='dg' ? (o.dg>0) : (o.after!=null && o.after<o.price);
+  });
+  var promoNone = state.offer==='dg' ? '该品类暂无 DG 优惠' : '该机型不参与教育优惠';
   var isIphone = cat.id==='iphone';
+  var guide = '';
+  if(state.offer==='edu' && isIphone)
+    guide = '<div class="eduguide">iPhone 在 Apple 教育商店与官网同价，无专属教育优惠价。<button class="linkbtn" data-action="goEduCat">看 iPad / Watch / Mac 教育优惠</button></div>';
+  else if(state.offer==='dg' && !hasDg(cat))
+    guide = '<div class="eduguide">DG 优惠适用于 iPhone 17 / Air / 18 Pro·Max、Watch S12、MacBook Air M5 13/15 英寸，'+esc(cat.name)+' 暂无 DG 优惠。<button class="linkbtn" data-action="goDgCat">看 DG 优惠机型</button></div>';
   var h = '<div class="step-head"><h2>① 选择主机</h2><p>先选优惠方案与主机类型，再滑动选机型、点选容量 / 内存</p></div>';
   h += '<div class="card"><div class="dev-head"><b>'+esc(cur.name)+'</b><a href="'+cur.url+'" target="_blank" rel="noopener">官网 ↗</a></div>' +
-    '<div class="sub" style="margin:-4px 0 10px">'+esc(offerName())+' · '+(noNet?'该机型仅提供蜂窝版':'起售 ¥'+fmt(min))+(state.offer==='retail'?' · '+PRICE_DATE:(noEdu?' · 该机型不参与教育优惠':''))+'</div>' +
-    (isIphone ? '<div class="eduguide">iPhone 在 Apple 教育商店与官网同价，无专属教育优惠价。<button class="linkbtn" data-action="goEduCat">看 iPad / Watch / Mac 教育优惠</button></div>' : '');
+    '<div class="sub" style="margin:-4px 0 10px">'+esc(offerName())+' · '+(noNet?'该机型仅提供蜂窝版':'起售 ¥'+fmt(min))+(state.offer==='retail'?' · '+PRICE_DATE:(noPromo?' · '+promoNone:''))+'</div>' +
+    guide;
   if(noNet){
     h += '<div class="nonet">该机型官方仅提供蜂窝版，<button class="linkbtn" data-action="toCell">切换到蜂窝版</button>查看价格</div>';
   }else{
     h += '<div class="cap-list">' + opts.map(function(o){
-      var p=optPrice(o), save=state.offer==='edu' ? Math.max(0,Math.round((o.price-p)*100)/100) : 0;
-      var priceHtml = state.offer==='edu' && o.after!=null && o.after<o.price
-        ? '<s>¥'+fmt(o.price)+'</s><b>¥'+fmt(p)+'</b>'
-        : '<b>¥'+fmt(p)+'</b>';
+      var p=optPrice(o), save=promoOn ? Math.max(0,Math.round((o.price-p)*100)/100) : 0;
+      var priceHtml = save>0 ? '<s>¥'+fmt(o.price)+'</s><b>¥'+fmt(p)+'</b>' : '<b>¥'+fmt(p)+'</b>';
       return '<button class="cap-btn'+(state.dev===o.id?' on':'')+'" data-action="dev" data-v="'+o.id+'">'+esc(o.cap)+priceHtml +
         (save>0?'<em class="save">省 ¥'+fmt(save)+'</em>':'')+'</button>';
     }).join('') + '</div>';
   }
   h += '<div class="sub" style="margin-top:11px;text-align:center">机型 '+(idx+1)+' / '+list.length+' · 左右滑动下方机型栏切换</div></div>';
 
-  var offerTabs = '<div class="offer-strip"><div class="lbl"><span>优惠方案 · 教育优惠 <a class="edulnk" href="https://www.apple.com.cn/cn-edu/store?afid=p240%7Cba~p945_kw7574&cid=aos-cn-kwba-txt-edu" target="_blank" rel="noopener">教育商店 ↗</a></span><em>'+(allowEdu()?'按教育商店核对':'教育商店同价')+'</em></div>' +
+  var offerLbl = state.offer==='edu'
+    ? '优惠方案 · 教育优惠 <a class="edulnk" href="https://www.apple.com.cn/cn-edu/store?afid=p240%7Cba~p945_kw7574&cid=aos-cn-kwba-txt-edu" target="_blank" rel="noopener">教育商店 ↗</a>'
+    : (state.offer==='dg' ? '优惠方案 · DG优惠 <span style="color:var(--sub);font-weight:600">官网价直减</span>' : '优惠方案 · 官网价');
+  var offerTabs = '<div class="offer-strip"><div class="lbl"><span>'+offerLbl+'</span><em>'+offerLblRight(cat)+'</em></div>' +
     '<div class="scroll">' + OFFERS.map(function(of){
-      var tag = of.id==='edu' ? offerHint(cat) : of.tag;
       var no = of.id==='edu' && !allowEdu();
-      return '<button class="etab'+(of.id===state.offer?' on':'')+(no?' disabled':'')+'" data-action="'+(no?'eduNone':'offer')+'" data-v="'+of.id+'">'+of.name+(tag?'<i>'+esc(tag)+'</i>':'')+'</button>';
+      return '<button class="etab'+(of.id===state.offer?' on':'')+(no?' disabled':'')+'" data-action="'+(no?'eduNone':'offer')+'" data-v="'+of.id+'">'+of.name+(of.tag?'<i>'+esc(of.tag)+'</i>':'')+'</button>';
     }).join('') + '</div></div>';
   var typeTabs = '<div class="type-strip"><div class="lbl"><span>主机类型</span><em>'+APPLE_CATS.length+' 类</em></div>' +
     '<div class="scroll">' + APPLE_CATS.map(function(c){
@@ -753,9 +773,21 @@ document.addEventListener('click',function(e){
     if(od.length) state.dev=od[0].id;
     state.step='dev'; syncFromApple(); toast('已切换到 iPad 教育优惠价'); return;
   }
+  if(a==='goDgCat'){
+    state.cat='iphone'; state.offer='dg'; state.net='wifi'; state.devModel=0; state.dev='';
+    state.pack=''; state.openPack=''; state.viewPack=''; state.extras=[]; state.otherAmt=0;
+    ui.eduBackup=false;
+    var gd=visibleDevices(getCat()), gdo=devOpts(gd[0]||{});
+    if(gdo.length) state.dev=gdo[0].id;
+    state.step='dev'; syncFromApple(); toast('已切换到 iPhone DG 优惠价'); return;
+  }
   if(a==='offer'){
     if(v==='edu' && !allowEdu()){ toast('iPhone 在教育商店与官网同价，无专属教育优惠价'); return; }
-    if(OFFERS.some(function(o){return o.id===v;})){ state.offer=v; if(v==='retail') ui.eduBackup=false; syncFromApple(); }
+    if(OFFERS.some(function(o){return o.id===v;})){
+      state.offer=v; if(v!=='edu') ui.eduBackup=false;
+      if(v==='dg' && !hasDg(getCat())) toast('DG 优惠适用于 iPhone 17 / Air / 18 Pro·Max、Watch S12、MacBook Air M5 13/15 英寸');
+      syncFromApple();
+    }
     return;
   }
   if(a==='net' || a==='toCell'){
