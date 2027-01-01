@@ -37,6 +37,25 @@ body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pin
 .circ.has-upd{color:#E5484D;border-color:rgba(229,72,77,.5);background:rgba(255,255,255,.82)}
 .circ.has-upd::after{content:'';position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#FF3B30;border:2px solid #fff;animation:ccbpulse 1.6s ease-out infinite}
 @keyframes ccbpulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5)}70%{box-shadow:0 0 0 7px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+/* 第三种动效：标签弹性反馈（按压收缩 → 回弹轻跳 → 停稳，色块不移动） */
+.etab,.ctab,.mtab,.ptab,.ntab{transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+.etab:active,.ctab:active,.mtab:active,.ptab:active,.ntab:active{transform:scale(.93)}
+@keyframes ccbTabBounce{
+  0%{transform:scale(.93) translateY(1px)}
+  32%{transform:scale(1.13) translateY(-3px)}
+  56%{transform:scale(.97) translateY(1px)}
+  76%{transform:scale(1.03) translateY(-1px)}
+  100%{transform:scale(1) translateY(0)}
+}
+@keyframes ccbIconBounce{
+  0%{transform:scale(.9)}
+  35%{transform:scale(1.24) rotate(-7deg)}
+  62%{transform:scale(.94) rotate(3deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+.tab-bounce{animation:ccbTabBounce .44s cubic-bezier(.22,1,.36,1) both}
+.tab-bounce .ci{animation:ccbIconBounce .44s cubic-bezier(.22,1,.36,1) both}
+
 .ver{font-size:11px;font-weight:800;color:var(--sub);background:rgba(0,102,179,.08);border-radius:6px;padding:2px 6px;vertical-align:4px;letter-spacing:0}
 /* 窄屏（≤360px）收紧头部，保证标题与四个圆钮排在一行 */
 @media (max-width:360px){
@@ -270,7 +289,7 @@ var OFFICIAL = [
   [7000, 416, 34.24,102.72, 25.68,154.07],
   [8000, 476, 39.13,117.38, 29.35,176.07]
 ];
-var APP_VER = 'V3.0';
+var APP_VER = 'V3.1';
 var DEF = { r3:0.52, r6:0.39, discRate:6, discFix:4 };
 var KEY = 'ccb_installment_v1';
 var STEPS = [ ['dev','选主机'], ['pack','选套餐'], ['other','其他配件'], ['result','合计测算'] ];
@@ -286,7 +305,7 @@ var NETS = [
   { id:'cell', name:'蜂窝版', sub:'蜂窝网络' }
 ];
 var state = Object.assign({}, STATE_DEF);
-var ui = { sheet:'', hasUpdate:false };
+var ui = { sheet:'', hasUpdate:false, bounceKey:'' };
 var UPD_LATEST = '';
 
 var ICON = {
@@ -697,6 +716,14 @@ function render(keepScroll){
     var ps=document.querySelector('.pack-strip .scroll'), pt=document.querySelector('.pack-strip .ptab.on');
     if(ps && pt) ps.scrollLeft=Math.max(0, pt.offsetLeft-(ps.clientWidth-pt.clientWidth)/2);
   }
+  /* 点击的标签播放一次弹性动效（重建后的按钮上播放） */
+  if(ui.bounceKey){
+    var _bk=ui.bounceKey.split(':'); ui.bounceKey='';
+    var _tb=app.querySelector('[data-action="'+_bk[0]+'"][data-v="'+_bk[1]+'"]');
+    if(_tb && /\b(?:etab|ctab|mtab|ptab|ntab)\b/.test(_tb.className)){
+      _tb.classList.remove('tab-bounce'); void _tb.offsetWidth; _tb.classList.add('tab-bounce');
+    }
+  }
   if(!keepScroll) window.scrollTo(0,0);
 }
 
@@ -827,10 +854,19 @@ function doUpdate(btn){
     });
 }
 
+/* 弹性动效播完即移除标记，保持 DOM 干净 */
+document.addEventListener('animationend', function(e){
+  if(e.animationName==='ccbTabBounce' && e.target && e.target.classList) e.target.classList.remove('tab-bounce');
+});
+
 /* ===== 事件 ===== */
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-action]'); if(!el) return;
   var a=el.dataset.action, v=el.dataset.v;
+  if(el.classList && /\b(?:etab|ctab|mtab|ptab|ntab)\b/.test(el.className) && !el.classList.contains('disabled')){
+    ui.bounceKey = a + ':' + v;
+    setTimeout(function(){ ui.bounceKey=''; }, 80);
+  }
   if(a==='update'){ doUpdate(el); return; }
   if(a==='eduNone'){ toast('iPhone 在教育商店与官网同价，无专属教育优惠价；iPad / Watch / Mac 有教育优惠'); return; }
   if(a==='goEduCat'){
